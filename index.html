@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fièvre">
 <title>Fièvre</title>
-<meta name="claude:search" content="Fièvre est un jeu d'action ou vérité pour soirées entre amis ou en couple. On entre les joueurs, leurs préférences et leurs limites, puis une roue désigne qui joue et une grande carte se retourne avec un gage ou une question. Cinq niveaux, de Fun à Extrême, avec une jauge de température qui monte au fil de la partie, sur un fond nuit lie-de-vin aux couleurs de braise.">
+<meta name="claude:search" content="Fièvre est un jeu d'action ou vérité pour soirées entre amis ou en couple. On entre les joueurs, leurs préférences et leurs limites, puis on joue en action ou vérité, en « Tu préfères », à la bombe à passer ou avec des missions secrètes. Cinq niveaux, de Fun à Extrême, avec une jauge de température qui monte au fil de la partie, sur un fond nuit lie-de-vin aux couleurs de braise.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -131,6 +131,36 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
 .votes button{border:2px solid currentColor;background:#00000022;border-radius:14px;min-height:48px;font-weight:800;display:flex;justify-content:space-between;align-items:center;padding:0 12px;gap:6px}
 .votes button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .votes button.on{background:var(--li);color:var(--ld)}
+.games{display:grid;gap:8px;margin-bottom:6px}
+.games button{text-align:left;border:2px solid var(--line);background:var(--bg3);border-radius:16px;padding:12px 14px;display:grid;gap:2px}
+.games button b{font-size:17px}
+.games button span{font-size:14px;color:var(--mute)}
+.games button[aria-pressed=true]{border-color:var(--hot);background:linear-gradient(135deg,#ff5b2e26,#b0103a26)}
+.tb2{display:flex;gap:6px}
+.wyr{display:grid;gap:6px;margin:6px 0 12px}
+.wyr div{border-radius:16px;padding:12px;font-weight:900;font-size:clamp(18px,4.6vw,23px);line-height:1.2;background:#00000026}
+.wyr div i{font-style:normal;font-family:"Titan One","Arial Black",sans-serif;margin-right:8px}
+.wyr .ou{background:none;padding:0;text-align:center;font-size:15px;opacity:.85}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px;gap:6px;align-items:center;margin-top:6px;font-weight:800}
+.wrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow button{border:2px solid currentColor;background:#00000022;border-radius:12px;min-height:44px;font-weight:900;font-size:17px}
+.wrow button.on{background:var(--li);color:var(--ld)}
+.fuse{height:14px;border-radius:999px;background:#00000033;overflow:hidden;margin-top:16px}
+.fuse i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,#fff5ec 0 10px,transparent 10px 18px);opacity:.5}
+.lit .fuse i{animation:burn 1s linear infinite;opacity:1;background:repeating-linear-gradient(90deg,#ffe08a 0 10px,#ff5b2e 10px 18px)}
+@keyframes burn{to{background-position:36px 0}}
+.boom .txt{font-family:"Titan One","Arial Black",sans-serif;font-size:clamp(48px,15vw,80px);font-weight:400}
+.back.boom{animation:shake .5s}
+@keyframes shake{20%{transform:rotateY(180deg) translateX(-10px)}40%{transform:rotateY(180deg) translateX(10px)}60%{transform:rotateY(180deg) translateX(-6px)}80%{transform:rotateY(180deg) translateX(6px)}}
+.ml{list-style:none;padding:0;margin:0}
+.ml li{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.ml .mt{position:relative;background:var(--bg);border-radius:12px;padding:10px 12px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.ml .mt span{filter:blur(8px);transition:filter .15s}
+.ml .mt.show span{filter:none}
+.ml .mt em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:var(--mute)}
+.ml .mt.show em{display:none}
+.ml .mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ml .mb .btn{min-height:44px;font-size:15px}
 .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bar .wide{grid-column:1/-1}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:0}
@@ -184,6 +214,16 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
   </div>
 
   <div class="panel">
+    <h3>Mode de jeu</h3>
+    <div class="games" id="games">
+      <button data-act="game" data-gm="classic"><b>Action ou vérité</b><span>Le classique : une carte par joueur, chacun son tour.</span></button>
+      <button data-act="game" data-gm="wyr"><b>Tu préfères</b><span>Un dilemme, tout le monde choisit. La minorité trinque.</span></button>
+      <button data-act="game" data-gm="bomb"><b>La bombe</b><span>Une réponse chacun et on passe le téléphone. Celui qui le tient quand ça explose prend un gage.</span></button>
+    </div>
+    <label class="sw" id="missRow"><input type="checkbox" id="o-missions" data-o="missions"><span>Missions secrètes<small>Chacun reçoit une mission cachée à réussir pendant la soirée (entre amis, 3 joueurs ou plus)</small></span></label>
+  </div>
+
+  <div class="panel">
     <h3>Les joueurs</h3>
     <div id="players"></div>
     <button class="add" data-act="add" id="addBtn">+ Ajouter un joueur</button>
@@ -218,9 +258,9 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
 
 <section id="gameView" class="game" data-view="game" hidden>
   <div class="top">
-    <button class="ib" id="quitBtn" aria-label="Retour aux réglages">← Réglages</button>
+    <button class="ib" id="quitBtn" aria-label="Retour aux réglages">←</button>
     <span class="tour" id="tour"></span>
-    <button class="ib" id="scoresBtn">Scores</button>
+    <span class="tb2"><button class="ib" id="missBtn" hidden>Missions</button><button class="ib" id="scoresBtn">Scores</button></span>
   </div>
   <div class="thermo" id="thermo"></div>
   <div class="stage">
@@ -246,6 +286,15 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
     <p>Les niveaux Hot, Hard et Extrême contiennent des gages coquins. Tout le monde autour de la table a 18 ans ou plus et a envie de jouer à ce niveau ?</p>
     <button class="btn act" id="gateYes">Oui, on a tous 18 ans ou plus</button>
     <button class="btn ghost" id="gateNo">Non, on reste en Fun et Soft</button>
+  </div>
+</div>
+
+<div class="ov" id="missOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="miT">
+    <h3 id="miT">Missions secrètes</h3>
+    <p>Chacun maintient le doigt sur sa mission pour la lire, sans la montrer. Mission réussie : +5. Mission grillée par les autres : −2.</p>
+    <ul class="ml" id="missList"></ul>
+    <button class="btn ghost" data-close>Fermer</button>
   </div>
 </div>
 
@@ -1148,6 +1197,153 @@ n5 fait l'amour en plein air.
 n5 eu une aventure avec deux personnes du même groupe d'amis.
 n5 utilisé des menottes.
 `;
+/* Nouveaux modes : w = Tu préfères (A | B), b = thème de La bombe, m = mission secrète ({B} = un autre joueur) */
+const RAW3 = `
+w1 Ne plus jamais utiliser les réseaux sociaux | Ne plus jamais regarder de séries
+w1 Toujours dire tout ce que tu penses | Ne plus jamais parler en public
+w1 Vivre sans musique | Vivre sans films
+w1 Être toujours dix minutes en retard | Être toujours trente minutes en avance
+w1 Que tout le monde entende tes pensées | Que ton historique de recherche soit public
+w1 Manger des pâtes à chaque repas | Ne plus jamais en manger
+w1 Revenir à tes 10 ans | Passer directement à tes 50 ans
+w1 Avoir un chat qui parle | Avoir un chien qui chante
+w1 Être célèbre mais détesté | Être inconnu mais adoré
+w1 Ne jamais avoir de batterie | Ne jamais avoir de réseau
+w1 Partir en vacances avec tes parents | Partir en vacances avec ton ex
+w1 Rire comme un phoque | Éternuer comme un canard
+w2 Embrasser ton crush devant tout le monde | Ne jamais pouvoir l'embrasser
+w2 Lire tous les messages de ton ex | Que ton ex lise tous les tiens
+w2 Un rendez-vous parfait sans bisou | Un rendez-vous raté qui finit par un bisou
+w2 Sortir avec quelqu'un de très drôle | Sortir avec quelqu'un de très beau
+w2 Que ton crush voie ta galerie photo | Que ton crush voie tes recherches
+w2 Te faire larguer par SMS | Te faire larguer en public
+w2 Un premier bisou sous la pluie | Un premier bisou au cinéma
+w2 Tomber amoureux tous les mois | Tomber amoureux une seule fois, pour toujours
+w2 Sortir avec l'ex de ton meilleur ami | Que ton meilleur ami sorte avec ton ex
+w2 Une déclaration en chanson | Une déclaration par écrit
+w2 Ne plus jamais flirter | Ne plus jamais te faire draguer
+w2 Dormir avec quelqu'un qui ronfle | Dormir avec quelqu'un qui vole la couette
+w3 Embrasser quelqu'un ici ce soir | Ne plus embrasser personne pendant un an
+w3 Un massage d'une heure | Un bisou d'une minute
+w3 Un slow très collé avec un inconnu | Un bisou sur la joue de ton crush
+w3 Un partenaire très tactile | Un partenaire très romantique
+w3 Montrer ta galerie au groupe | Lire ton dernier message coquin à voix haute
+w3 Un bain à deux | Une douche à deux
+w3 Être réveillé par des bisous | Être réveillé par un petit-déjeuner au lit
+w3 Qu'on te murmure des mots doux | Qu'on te mordille l'oreille
+w3 Embrasser la personne à ta gauche | Embrasser la personne à ta droite
+w3 Draguer quelqu'un ici pendant cinq minutes | Te faire draguer par tout le groupe
+w3 Un câlin de cinq minutes | Cinq bisous rapides
+w3 Envoyer un message coquin à ton crush | Lire tes vieux messages coquins au groupe
+w4 Le faire dans un ascenseur | Le faire sur une plage, la nuit
+w4 Une nuit à trois | Une nuit avec ta célébrité préférée
+w4 Dominer | Être dominé
+w4 Une nuit de folie sans lendemain | Une semaine de romance sans rien de plus
+w4 Te faire surprendre par tes parents | Te faire surprendre par tes colocs
+w4 Plus jamais de préliminaires | Plus jamais de bisous pendant
+w4 Faire un strip-tease ici | Regarder quelqu'un d'ici en faire un
+w4 Recevoir un lap dance | Faire un lap dance
+w4 Le matin au réveil | Tard dans la nuit
+w4 Une dernière nuit avec ton ex | Une nuit avec un inconnu
+w4 Un partenaire en lingerie | Un partenaire sans rien du tout
+w4 Une vidéo coquine de toi qui fuite | Tous tes messages coquins publiés
+w5 Passer la nuit avec quelqu'un d'ici | Passer la nuit avec un inconnu sublime
+w5 Finir la soirée en sous-vêtements | Embrasser tout le monde sur la bouche
+w5 Un club libertin | Une plage naturiste
+w5 Les menottes | Le bandeau
+w5 Le faire dehors sans te faire voir | Le faire chez toi, fenêtre ouverte
+w5 Une nuit entière sans dormir | Trois fois dans la même journée
+w5 Ne plus jamais faire l'amour | Ne plus jamais manger de chocolat
+w5 Embrasser quelqu'un d'ici pendant une minute | Retirer trois vêtements
+w5 Réaliser ton fantasme une seule fois | En parler tous les jours sans jamais le faire
+w5 Que le groupe connaisse ta position préférée | Que le groupe connaisse ton nombre de partenaires
+w5 Le faire dans une voiture | Le faire dans une cabine d'essayage
+w5 Une douche glacée à deux | Un bain brûlant tout seul
+b1 Des marques de voitures
+b1 Des pays d'Europe
+b1 Des chanteurs français
+b1 Des fruits
+b1 Des films Disney
+b1 Des choses qu'on trouve dans une salle de bain
+b1 Des sports olympiques
+b1 Des applis de ton téléphone
+b1 Des mots qui riment avec « été »
+b1 Des séries Netflix
+b2 Des idées de premier rendez-vous
+b2 Des surnoms amoureux
+b2 Des films romantiques
+b2 Des célébrités que tu trouves canon
+b2 Des compliments
+b2 Des chansons pour un slow
+b2 Des choses qui tuent l'ambiance à un rendez-vous
+b2 Des applis de rencontre
+b2 Des cadeaux de Saint-Valentin
+b2 Des qualités qui te font craquer
+b3 Des endroits du corps qu'on peut embrasser
+b3 Des endroits insolites pour s'embrasser
+b3 Des vêtements sexy
+b3 Des chansons qui mettent dans l'ambiance
+b3 Des mots doux à murmurer
+b3 Des odeurs qui rendent irrésistible
+b3 Des choses qu'on fait sous la couette
+b3 Des films avec des scènes chaudes
+b3 Des façons d'embrasser
+b3 Des endroits où se faire masser
+b4 Des positions
+b4 Des endroits où faire l'amour
+b4 Des mots coquins
+b4 Des fantasmes courants
+b4 Des accessoires coquins
+b4 Des choses à faire avec un glaçon
+b4 Des pièces de lingerie
+b4 Des excuses pour partir plus tôt avec quelqu'un
+b4 Des choses qu'on ne dit jamais au lit
+b4 Des façons de dire « j'ai envie de toi »
+b5 Des jeux coquins à deux
+b5 Des endroits publics où tu oserais
+b5 Des scénarios de jeu de rôle
+b5 Des choses à faire les yeux bandés
+b5 Des mots qu'on dit au moment le plus chaud
+b5 Des zones érogènes
+b5 Des films ou séries très chauds
+b5 Des aliments coquins
+b5 Des gages extrêmes pour la fin de soirée
+b5 Des tenues pour une nuit torride
+m1 Fais dire « banane » à {B} sans le lui demander.
+m1 Fais rire {B} trois fois.
+m1 Fais en sorte que {B} te fasse un compliment.
+m1 Place le mot « pamplemousse » trois fois dans la conversation.
+m1 Obtiens un « tope là » de chaque joueur.
+m1 Fais boire ou manger à {B} quelque chose que tu lui as servi.
+m1 Fais chanter tout le monde en même temps.
+m1 Fais lever {B} de sa place sans le lui demander directement.
+m1 Commence trois phrases par « Franchement ».
+m1 Fais en sorte que {B} te prête un objet.
+m2 Obtiens un câlin de {B} sans le demander.
+m2 Fais un compliment sur les yeux de {B} sans que personne ne le remarque.
+m2 Fais en sorte que {B} vienne s'asseoir à côté de toi.
+m2 Tiens la main de {B} pendant au moins dix secondes.
+m2 Fais cinq clins d'œil à {B} avant la fin de la partie.
+m2 Fais dire « je t'aime » à quelqu'un, même pour rire.
+m2 Obtiens un bisou sur la joue de n'importe qui.
+m2 Fais rougir {B}.
+m3 Fais un bisou dans le cou de {B} en dehors d'un gage.
+m3 Convaincs {B} de danser un slow avec toi.
+m3 Murmure quelque chose à l'oreille de {B} sans que les autres entendent.
+m3 Obtiens un massage des épaules de {B}.
+m3 Fais en sorte que {B} retire un vêtement (un accessoire compte).
+m3 Touche le genou de {B} trois fois sans te faire remarquer.
+m4 Reste assis sur les genoux de {B} pendant au moins une minute.
+m4 Fais en sorte que {B} t'embrasse, même sur la joue.
+m4 Obtiens de {B} un compliment sur ton corps.
+m4 Fais en sorte que deux joueurs s'embrassent.
+m5 Fais en sorte que {B} finisse la partie torse nu.
+m5 Obtiens un vrai baiser de {B} en dehors d'un gage.
+m5 Convaincs {B} de te confier son fantasme en privé.
+m5 Fais retirer trois vêtements au groupe, au total.
+`;
+const WYR=[],BOMB=[],MISS=[];
+RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([wbm])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2];if(m[1]==='w'){const[a,b]=m[3].split('|').map(s=>s.trim());WYR.push({lv,a,b})}else if(m[1]==='b')BOMB.push({lv,tx:m[3]});else MISS.push({lv,tx:m[3]})});
 const LV=[null,
  {n:'Fun',c:'#ffc93c',d:'#f08a12',i:'#2a0a12'},
  {n:'Soft',c:'#ffa04a',d:'#e5561c',i:'#2a0a12'},
@@ -1165,7 +1361,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let uid=Date.now();
 const mk=(name,g,likes)=>({id:'p'+(uid++),name,g,likes,lim:{k:0,v:0,c:0}});
-const DEF={mode:'amis',players:[mk('Léa','F','H'),mk('Hugo','H','F'),mk('Inès','F','T'),mk('Sami','H','F')],couple:[mk('Camille','F','H'),mk('Noah','H','F')],lvMin:1,lvMax:3,auto:true,step:2,drink:false,wheel:true,jokers:2,sound:true};
+const DEF={mode:'amis',players:[mk('Léa','F','H'),mk('Hugo','H','F'),mk('Inès','F','T'),mk('Sami','H','F')],couple:[mk('Camille','F','H'),mk('Noah','H','F')],lvMin:1,lvMax:3,auto:true,step:2,drink:false,wheel:true,jokers:2,sound:true,game:'classic',missions:false};
 let S=Object.assign({},DEF,store.get('fievre.setup.v1',{}));
 let CUSTOM=store.get('fievre.custom.v1',[]);
 let G=null,view='setup';
@@ -1203,6 +1399,8 @@ function renderSetup(){
   $('#o-auto').checked=S.auto;$('#o-step').value=S.step;$('#o-step').closest('.row').hidden=!S.auto;
   $('#o-drink').checked=S.drink;$('#o-wheel').checked=S.wheel;$('#o-sound').checked=S.sound;
   $('#jokN').textContent=S.jokers;
+  document.querySelectorAll('#games button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===S.game));
+  $('#o-missions').checked=S.missions;$('#missRow').hidden=!amis;
   $('#resumeBtn').hidden=!G;
   $('#startBtn').textContent=G?'Nouvelle partie':'Lancer la partie';
 }
@@ -1211,6 +1409,7 @@ $('#setup').addEventListener('click',e=>{
   const pl=b.closest('.pl'),P=plist(),p=pl?P[+pl.dataset.i]:null;
   switch(b.dataset.act){
     case 'mode':S.mode=b.dataset.m;break;
+    case 'game':S.game=b.dataset.gm;break;
     case 'add':P.push(mk('Joueur '+(P.length+1),'F','T'));break;
     case 'del':P.splice(+pl.dataset.i,1);break;
     case 'lim':p.lim[b.dataset.k]=p.lim[b.dataset.k]?0:1;break;
@@ -1248,7 +1447,11 @@ const maxLv=()=>G.adult?5:2;
 function begin(adult){
   G={adult,lv:S.lvMin,turn:0,count:0,round:0,idx:-1,lastGroup:0,used:[],score:{},jok:{},forced:null,rot:0,card:null,group:null};
   plist().forEach(p=>{G.score[p.id]=0;G.jok[p.id]=S.jokers});
+  G.miss=null;
+  if(S.missions&&S.mode==='amis'&&plist().length>=3){G.miss={};G.mused=[];plist().forEach(newMission)}
+  $('#missBtn').hidden=!G.miss;
   show('game');renderThermo();nextTurn();
+  if(G.miss)setTimeout(()=>toast('Missions secrètes : chacun ouvre « Missions » et lit la sienne en cachette'),400);
 }
 function renderThermo(){
   const L=LV[G.lv];$('#tour').textContent='Tour '+Math.max(1,G.round+1);
@@ -1256,17 +1459,19 @@ function renderThermo(){
    <button class="tb" data-t="-1" aria-label="Baisser la température">−</button><b class="lvn">${L.n}</b><button class="tb" data-t="1" aria-label="Monter la température">+</button>`;
 }
 $('#thermo').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=G.lv+(+b.dataset.t);if(n<1)return;if(n>maxLv()){toast(G.adult?'Déjà au maximum':'Hot et au-delà : réservé aux adultes, à activer dans les réglages');return}beep(n>G.lv?880:440);G.lv=n;renderThermo()});
-$('#quitBtn').onclick=()=>{clearTimer();show('setup');renderSetup()};
+$('#quitBtn').onclick=()=>{clearTimer();clearBomb();show('setup');renderSetup()};
 $('#scoresBtn').onclick=openScores;
 
 function nextTurn(){
-  clearTimer();G.card=null;G.group=null;
+  clearTimer();clearBomb();G.card=null;G.group=null;G.wyr=null;G.bomb=null;$('#back').classList.remove('boom','lit');
   const P=plist(),n=P.length;
   if(G.forced){const i=P.findIndex(p=>p.id===G.forced);G.forced=null;if(i>=0)return showPlayer(i,true)}
   G.turn++;
-  if(S.mode==='amis'&&n>=3&&G.turn-G.lastGroup>=4&&Math.random()<.55){G.lastGroup=G.turn;return showGroup()}
+  if(S.game==='classic'&&S.mode==='amis'&&n>=3&&G.turn-G.lastGroup>=4&&Math.random()<.55){G.lastGroup=G.turn;return showGroup()}
   G.count++;
   if(G.count>1&&(G.count-1)%n===0){G.round++;renderThermo();if(S.auto&&G.round%S.step===0&&G.lv<Math.min(S.lvMax,maxLv())){G.lv++;renderThermo();toast(`La température monte : <b>${LV[G.lv].n}</b>`);beep(880,.3);buzz([40,60,40])}}
+  if(S.game==='wyr')return showWyr();
+  if(S.game==='bomb')return showBomb();
   if(S.wheel&&S.mode==='amis'){let i;do{i=Math.floor(Math.random()*n)}while(n>1&&i===G.idx);spin(i,()=>showPlayer(i))}
   else showPlayer((G.idx+1)%n);
 }
@@ -1322,6 +1527,8 @@ $('#back').addEventListener('click',e=>{
     tm=setInterval(()=>{s--;t.textContent=s>0?fmt(s):'Terminé !';if(s<=3&&s>0)beep(600,.08);if(s<=0){clearTimer();beep(990,.5);buzz([200,80,200])}},1000);return}
   const v=e.target.closest('[data-vote]');
   if(v){G.group.votes[v.dataset.vote]=(G.group.votes[v.dataset.vote]||0)+1;v.querySelector('b').textContent=G.group.votes[v.dataset.vote];beep(560,.06);return}
+  const wb=e.target.closest('[data-wp]');
+  if(wb){G.wyr.ch[wb.dataset.wp]=wb.dataset.o;wb.parentNode.querySelectorAll('button').forEach(x=>{const on=x===wb;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});beep(560,.05);return}
   const d=e.target.closest('[data-did]');
   if(d){const id=d.dataset.did;G.group.did[id]=!G.group.did[id];d.classList.toggle('on',G.group.did[id]);d.setAttribute('aria-pressed',G.group.did[id]);return}
 });
@@ -1340,12 +1547,15 @@ $('#bar').addEventListener('click',e=>{
   if(b.dataset.r==='no'){const lv=G.card.lv;let m;if(S.drink)m=`${esc(p.name)} boit ${lv+1} gorgées`;else{G.score[p.id]-=lv*2;m=`−${lv*2} pour ${esc(p.name)}. Le groupe lui choisit un petit gage`}toast(m);buzz(80);return nextTurn()}
   if(b.dataset.x==='vres')return voteResult();
   if(b.dataset.x==='nres')return neverResult();
+  if(b.dataset.x==='wres')return wyrResult();
+  if(b.dataset.x==='blight')return lightBomb();
+  if(b.dataset.bl){const w=byId(b.dataset.bl);G.forced=w.id;toast(`${esc(w.name)} a sauté : action obligatoire !`);return nextTurn()}
 });
 
 /* ---------- Cartes de groupe ---------- */
 function showGroup(){
   G.gused=G.gused||[];let pool=GROUPS.filter(g=>g.lv===G.lv&&!G.gused.includes(g.tx));if(!pool.length)pool=GROUPS.filter(g=>g.lv<=G.lv&&!G.gused.includes(g.tx));if(!pool.length){G.gused=[];pool=GROUPS.filter(g=>g.lv<=G.lv)}
-  const g=rnd(pool);G.gused.push(g.tx),P=plist(),L=LV[G.lv],b=$('#back');
+  const g=rnd(pool),P=plist(),L=LV[G.lv],b=$('#back');G.gused.push(g.tx);
   G.group={k:g.k,votes:{},did:{}};G.idx=-1;
   b.style.setProperty('--lc',L.c);b.style.setProperty('--ld',L.d);b.style.setProperty('--li',L.i);
   const vote=g.k==='v';
@@ -1369,6 +1579,105 @@ function neverResult(){
   toast(ids.length?ids.map(i=>esc(byId(i).name)).join(', ')+(S.drink?(ids.length>1?' boivent':' boit')+' une gorgée':' : −1'):'Que des anges ici…');
   nextTurn();
 }
+
+/* ---------- Tu préfères ---------- */
+function setLevelColors(b,L){b.style.setProperty('--lc',L.c);b.style.setProperty('--ld',L.d);b.style.setProperty('--li',L.i)}
+function showWyr(){
+  G.wused=G.wused||[];
+  let pool=WYR.filter(w=>w.lv===G.lv&&!G.wused.includes(w.a));
+  if(!pool.length){G.wused=G.wused.filter(a=>!WYR.some(w=>w.lv===G.lv&&w.a===a));pool=WYR.filter(w=>w.lv===G.lv)}
+  const w=rnd(pool),P=plist(),L=LV[G.lv],b=$('#back');G.wused.push(w.a);
+  G.wyr={lv:G.lv,ch:{}};G.idx=-1;
+  setLevelColors(b,L);b.classList.remove('boom','lit');
+  b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>Tu préfères…</span></div>
+   <div class="bk-mid"><div class="wyr"><div><i>A</i>${esc(w.a)}</div><div class="ou">ou</div><div><i>B</i>${esc(w.b)}</div></div>
+   ${P.map(p=>`<div class="wrow"><span>${esc(p.name)}</span><button data-wp="${p.id}" data-o="a" aria-pressed="false" aria-label="${esc(p.name)} choisit A">A</button><button data-wp="${p.id}" data-o="b" aria-pressed="false" aria-label="${esc(p.name)} choisit B">B</button></div>`).join('')}</div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Tout le monde choisit</p><h2 class="who">Tu préfères…</h2></div>`;
+  $('#card').classList.add('flip');beep(500,.15);
+  $('#bar').innerHTML=`<button class="btn act wide" data-x="wres">Voir le résultat</button>`;
+}
+function wyrResult(){
+  const P=plist(),ch=G.wyr.ch;
+  if(P.some(p=>!ch[p.id])){toast('Tout le monde doit choisir A ou B');return}
+  const A=P.filter(p=>ch[p.id]==='a'),B=P.filter(p=>ch[p.id]==='b'),lv=G.wyr.lv;
+  const names=a=>a.map(p=>esc(p.name)).join(', ');
+  if(S.mode==='couple'){
+    if(A.length&&B.length){toast('Pas d’accord ! Chacun défend son choix, puis bisou de réconciliation');buzz(60)}
+    else{P.forEach(p=>G.score[p.id]+=lv);toast(`Même choix : +${lv} chacun`)}
+    return nextTurn();
+  }
+  if(!A.length||!B.length){P.forEach(p=>G.score[p.id]+=1);toast('Unanimité : +1 pour tout le monde');return nextTurn()}
+  if(A.length===B.length){toast('Égalité parfaite : personne ne trinque');return nextTurn()}
+  const [maj,min]=A.length>B.length?[A,B]:[B,A];
+  maj.forEach(p=>G.score[p.id]+=lv);
+  let m=S.drink?`${names(min)} ${min.length>1?'boivent':'boit'} ${plural(lv,'gorgée')}`:(min.forEach(p=>G.score[p.id]-=lv),`${names(min)} : −${lv}`);
+  if(min.length===1){G.forced=min[0].id;m+=`. Seul contre tous : action obligatoire !`}
+  toast(m);buzz(60);nextTurn();
+}
+
+/* ---------- La bombe ---------- */
+let bt=null;
+function clearBomb(){if(bt){clearTimeout(bt);bt=null}}
+function showBomb(){
+  G.bused=G.bused||[];
+  let pool=BOMB.filter(x=>x.lv===G.lv&&!G.bused.includes(x.tx));
+  if(!pool.length){G.bused=G.bused.filter(t=>!BOMB.some(x=>x.lv===G.lv&&x.tx===t));pool=BOMB.filter(x=>x.lv===G.lv)}
+  const t=rnd(pool),L=LV[G.lv],b=$('#back');G.bused.push(t.tx);
+  G.bomb={lv:G.lv};G.idx=-1;
+  setLevelColors(b,L);b.classList.remove('boom','lit');
+  b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>La bombe</span></div>
+   <div class="bk-mid"><p class="sub">Cite…</p><p class="txt">${esc(t.tx)}</p>
+   <p class="sub" style="margin-top:14px">Chacun son tour : une réponse, puis passe le téléphone à ta gauche. Pas d’hésitation, pas de répétition.</p>
+   <div class="fuse"><i></i></div></div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Attention</p><h2 class="who">La bombe</h2><p class="meta">Elle explose entre 15 et 45 secondes.</p></div>`;
+  $('#card').classList.add('flip');beep(400,.2);
+  $('#bar').innerHTML=`<button class="btn act wide" data-x="blight">Allumer la mèche</button>`;
+}
+function lightBomb(){
+  const b=$('#back'),dur=15000+Math.random()*30000,t0=Date.now();
+  b.classList.add('lit');
+  $('#bar').innerHTML=`<p class="note wide" style="font-size:16px;font-weight:800;color:var(--ink)">Ça peut exploser à tout moment… passe le téléphone !</p>`;
+  const tick=()=>{const left=dur-(Date.now()-t0);if(left<=0)return boom();beep(left<4000?900:700,.04);bt=setTimeout(tick,Math.max(140,900*left/dur))};
+  tick();
+}
+function boom(){
+  clearBomb();const b=$('#back'),P=plist();
+  b.classList.remove('lit');b.classList.add('boom');
+  b.querySelector('.bk-mid').innerHTML=`<p class="txt">BOUM !</p><p class="sub" style="margin-top:12px">Qui tenait le téléphone ?</p>`;
+  beep(110,.8);beep(70,.9);buzz([300,100,300]);
+  $('#bar').innerHTML=P.map(p=>`<button class="btn ver" data-bl="${p.id}">${esc(p.name)}</button>`).join('');
+}
+
+/* ---------- Missions secrètes ---------- */
+function newMission(p){
+  const others=plist().filter(o=>o!==p),max=Math.min(S.lvMax,maxLv());
+  let pool=MISS.filter(m=>m.lv<=max&&!G.mused.includes(m.tx));
+  if(!pool.length){G.mused=[];pool=MISS.filter(m=>m.lv<=max)}
+  for(const m of shuffle(pool.slice())){
+    let cand=others;
+    if(m.lv>=3)cand=others.filter(o=>!o.lim.c&&!o.lim.k&&!p.lim.c&&!p.lim.k&&likes(p,o)&&likes(o,p));
+    if(!cand.length)continue;
+    const B=rnd(cand);G.mused.push(m.tx);G.miss[p.id]=m.tx.replace(/\{B\}/g,B.name);return;
+  }
+  G.miss[p.id]='Fais rire tout le monde en même temps.';
+}
+function renderMissions(){
+  $('#missList').innerHTML=plist().map(p=>`<li><b>${esc(p.name)}</b>
+    <div class="mt" tabindex="0" data-mt><span>${esc(G.miss[p.id]||'')}</span><em>Maintiens pour lire (${esc(p.name)} seulement)</em></div>
+    <div class="mb"><button class="btn act" data-ms="${p.id}">Réussie</button><button class="btn rnd" data-mg="${p.id}">Grillée</button></div></li>`).join('');
+}
+$('#missBtn').onclick=()=>{renderMissions();ov('missOv',true)};
+$('#missList').addEventListener('click',e=>{
+  const s=e.target.closest('[data-ms]'),g=e.target.closest('[data-mg]');if(!s&&!g)return;
+  const p=byId((s||g).dataset.ms||(s||g).dataset.mg),old=G.miss[p.id];
+  if(s){G.score[p.id]+=5;toast(`Mission réussie par ${esc(p.name)} : « ${esc(old)} » +5`);beep(880,.2)}
+  else{let m;if(S.drink)m=`${esc(p.name)} boit 2 gorgées`;else{G.score[p.id]-=2;m=`−2 pour ${esc(p.name)}`}toast(`Grillé ! « ${esc(old)} ». ${m}`);buzz(60)}
+  newMission(p);renderMissions();
+});
+$('#missList').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-mt]');if(t)t.classList.add('show')});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#missList').addEventListener(ev,()=>document.querySelectorAll('#missList .mt.show').forEach(x=>x.classList.remove('show'))));
+$('#missList').addEventListener('keydown',e=>{const t=e.target.closest('[data-mt]');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.classList.add('show')}});
+$('#missList').addEventListener('keyup',()=>document.querySelectorAll('#missList .mt.show').forEach(x=>x.classList.remove('show')));
 
 /* ---------- Roue ---------- */
 function spin(i,done){
@@ -1428,7 +1737,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 function start(d){
   if(d&&d.S){S=Object.assign({},DEF,d.S);G=d.G||null}
   renderSetup();
-  if(d&&d.view==='game'&&G){show('game');renderThermo();if(G.idx>=0)showPlayer(G.idx);else nextTurn()}
+  if(d&&d.view==='game'&&G){show('game');renderThermo();$('#missBtn').hidden=!G.miss;if(G.idx>=0)showPlayer(G.idx);else nextTurn()}
 }
 window.claude?.hot?.snapshot?.(()=>({S,G,view}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
