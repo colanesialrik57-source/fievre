@@ -1,6 +1,6 @@
 // Fièvre : garde l'appli en mémoire pour qu'elle marche sans réseau.
 // Changer VERSION à chaque mise à jour pour que les téléphones prennent la nouvelle version.
-const VERSION = 'fievre-v2';
+const VERSION = 'fievre-v3';
 const SHELL = [
   './',
   './index.html',
