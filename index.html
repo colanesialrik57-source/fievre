@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fièvre">
 <title>Fièvre</title>
-<meta name="claude:search" content="Fièvre est un jeu d'action ou vérité pour soirées entre amis ou en couple. On entre les joueurs, leurs préférences et leurs limites, puis on joue en action ou vérité, en « Tu préfères », à la bombe à passer ou avec des missions secrètes. Cinq niveaux, de Fun à Extrême, avec une jauge de température qui monte au fil de la partie, sur un fond nuit lie-de-vin aux couleurs de braise.">
+<meta name="claude:search" content="Fièvre est un jeu d'action ou vérité pour soirées entre amis ou en couple. On entre les joueurs, leurs préférences et leurs limites, puis on joue en action ou vérité, en « Tu préfères », à la bombe à passer, en duel, à « Qui de nous deux ? », au juge, au menteur ou en course à la chaleur, avec des missions secrètes et des cartes événement. Cinq niveaux, de Fun à Extrême, avec une jauge de température qui monte au fil de la partie, sur un fond nuit lie-de-vin aux couleurs de braise.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -163,6 +163,15 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
 .ml .mb .btn{min-height:44px;font-size:15px}
 .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bar .wide{grid-column:1/-1}
+.bar.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bar .btn{overflow:hidden;text-overflow:ellipsis}
+.ask{grid-column:1/-1;margin:0;text-align:center;font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.evpill{align-self:center;max-width:100%;border:2px solid var(--gold);background:linear-gradient(135deg,#ffc93c33,#ff5b2e33);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;min-height:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who.duo{font-size:clamp(34px,10vw,52px)}
+.who.duo small{display:block;font-family:Nunito,system-ui,sans-serif;font-size:18px;font-weight:800;opacity:.85;margin:4px 0}
+.res{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.res li{display:flex;justify-content:space-between;gap:10px;background:#00000026;border-radius:12px;padding:8px 12px;font-weight:800}
+.res li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:0}
 /* calques */
 .ov{position:fixed;inset:0;background:#0d0308d9;display:grid;place-items:center;padding:16px;z-index:20}
@@ -219,7 +228,15 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
       <button data-act="game" data-gm="classic"><b>Action ou vérité</b><span>Le classique : une carte par joueur, chacun son tour.</span></button>
       <button data-act="game" data-gm="wyr"><b>Tu préfères</b><span>Un dilemme, tout le monde choisit. La minorité trinque.</span></button>
       <button data-act="game" data-gm="bomb"><b>La bombe</b><span>Une réponse chacun et on passe le téléphone. Celui qui le tient quand ça explose prend un gage.</span></button>
+      <button data-act="game" data-gm="duel"><b>Le Duel</b><span>Deux joueurs s'affrontent sur un défi. Le groupe vote, le perdant prend un gage.</span></button>
+      <button data-act="game" data-gm="qui"><b>Qui de nous deux ?</b><span>Chacun désigne l'un des deux en secret. D'accord : des points. Pas d'accord : gage.</span></button>
+      <button data-act="game" data-gm="judge"><b>Le Juge</b><span>Une question ouverte, tout le monde répond. Le juge élit la meilleure et la pire réponse.</span></button>
+      <button data-act="game" data-gm="liar"><b>Le Menteur</b><span>Réponds à une vérité… ou mens. Les autres doivent deviner.</span></button>
+      <button data-act="game" data-gm="race"><b>Course à la chaleur</b><span>Chacun choisit le niveau de sa carte : plus c'est chaud, plus ça rapporte. Le premier à l'objectif gagne.</span></button>
     </div>
+    <div class="row" id="goalRow">Objectif de la course
+      <div class="step"><button data-act="goal" data-d="-10" aria-label="Objectif plus bas">−</button><b id="goalN"></b><button data-act="goal" data-d="10" aria-label="Objectif plus haut">+</button></div></div>
+    <label class="sw"><input type="checkbox" id="o-events" data-o="events"><span>Cartes événement<small>De temps en temps, une carte surprise change les règles pendant quelques tours</small></span></label>
     <label class="sw" id="missRow"><input type="checkbox" id="o-missions" data-o="missions"><span>Missions secrètes<small>Chacun reçoit une mission cachée à réussir pendant la soirée (entre amis, 3 joueurs ou plus)</small></span></label>
   </div>
 
@@ -263,6 +280,7 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
     <span class="tb2"><button class="ib" id="missBtn" hidden>Missions</button><button class="ib" id="scoresBtn">Scores</button></span>
   </div>
   <div class="thermo" id="thermo"></div>
+  <button class="evpill" id="evPill" hidden></button>
   <div class="stage">
     <div class="card" id="card">
       <div class="inner">
@@ -1197,7 +1215,10 @@ n5 fait l'amour en plein air.
 n5 eu une aventure avec deux personnes du même groupe d'amis.
 n5 utilisé des menottes.
 `;
-/* Nouveaux modes : w = Tu préfères (A | B), b = thème de La bombe, m = mission secrète ({B} = un autre joueur) */
+/* Nouveaux modes : w = Tu préfères (A | B), b = thème de La bombe, m = mission secrète ({B} = un autre joueur),
+   d = défi du Duel ({J} et {A} = les deux duellistes, {B} = un autre joueur, marques #k #v #c #t comme les cartes),
+   q = Qui de nous deux (amis et couple), p = Qui de nous deux (couple seulement), j = question du Juge,
+   e = carte événement : e<nombre de tours> <clé> <nom> | <texte> (0 = effet immédiat) */
 const RAW3 = `
 w1 Ne plus jamais utiliser les réseaux sociaux | Ne plus jamais regarder de séries
 w1 Toujours dire tout ce que tu penses | Ne plus jamais parler en public
@@ -1341,9 +1362,184 @@ m5 Fais en sorte que {B} finisse la partie torse nu.
 m5 Obtiens un vrai baiser de {B} en dehors d'un gage.
 m5 Convaincs {B} de te confier son fantasme en privé.
 m5 Fais retirer trois vêtements au groupe, au total.
+d1 #t30 Concours de regard : yeux dans les yeux, le premier qui rit ou détourne les yeux a perdu.
+d1 Mimez le même film, chacun votre tour. Celui que le groupe devine le plus vite gagne.
+d1 #t30 Chacun son tour, citez un maximum de mots qui commencent par P. Le plus long a gagné.
+d1 Imitez un animal choisi par le groupe. La meilleure imitation gagne.
+d1 Racontez chacun votre meilleure blague. Celle qui fait le plus rire gagne.
+d1 #t30 Debout sur un pied, les yeux fermés : le dernier encore en équilibre gagne.
+d1 Chantez le refrain d'une chanson choisie par le groupe. Le plus convaincant gagne.
+d1 Votre meilleur discours de remerciement aux Oscars, en 20 secondes chacun.
+d1 Duel de compliments : un chacun votre tour, sans hésiter. Le premier qui sèche a perdu.
+d1 La pire tête de photo d'identité ratée. Le groupe choisit la plus réussie.
+d1 Pierre-feuille-ciseaux en trois manches, avec une grimace imposée par le groupe.
+d2 Défilé de mode improvisé à travers la pièce. Le plus classe gagne.
+d2 Votre meilleure phrase de drague, lancée au groupe. La plus efficace gagne.
+d2 #t30 Dansez sans musique, 30 secondes chacun. La danse la plus entraînante gagne.
+d2 Imitez quelqu'un du groupe, au choix. La meilleure imitation gagne.
+d2 Déclaration d'amour dramatique… à un objet de la pièce. La plus poignante gagne.
+d2 Le clin d'œil le plus charmeur. Le groupe vote.
+d2 Racontez votre pire râteau en une minute. Le plus gênant gagne.
+d2 Mimez votre rendez-vous idéal, sans un mot. Le plus clair gagne.
+d2 #c Bras de fer en deux manches gagnantes.
+d2 Lisez la notice d'un objet de la voix la plus sensuelle possible.
+d3 #c Front contre front, les yeux dans les yeux : le premier qui sourit a perdu.
+d3 #t20 Danse sensuelle autour d'une chaise, 20 secondes chacun. Le groupe vote.
+d3 Le regard le plus brûlant lancé à {B}. {B} choisit le gagnant.
+d3 Racontez votre meilleur baiser en trois phrases. Le récit le plus chaud gagne.
+d3 #v Enlevez une chaussette avec le plus de style possible. Le strip-tease de chaussette le plus sexy gagne.
+d3 Doublez une scène romantique de film, à voix haute. Le plus convaincant gagne.
+d3 Décrivez votre partenaire idéal en 15 secondes, avec un maximum de détails.
+d3 Le baiser de cinéma le plus passionné… sur le dos de votre main.
+d3 Le compliment le plus osé, mais élégant, adressé à {B}. {B} désigne le gagnant.
+d3 #c Mangez un bonbon tenu par l'autre, sans les mains. Le plus rapide gagne.
+d4 #v Retirez un vêtement de la façon la plus sexy possible. Le groupe vote.
+d4 #c #t30 Massage des épaules de {B}, 30 secondes chacun. {B} choisit le meilleur.
+d4 #k Un bisou dans le cou de {B}, chacun le sien. {B} choisit le plus troublant.
+d4 Mimez votre position préférée, sans contact et sans un mot. Le plus vite deviné gagne.
+d4 Racontez votre nuit la plus folle en 30 secondes. La plus folle gagne.
+d4 #c Slow collé l'un contre l'autre : le premier qui rit a perdu.
+d4 Lisez une liste de courses comme un texte érotique. Le plus troublant gagne.
+d4 #t20 Danse lascive au sol, 20 secondes chacun. Le groupe vote.
+d4 Décrivez de votre voix la plus chaude ce que vous feriez lors d'un rendez-vous parfait.
+d4 Le baiser le plus langoureux… sur un fruit. Le groupe vote.
+d5 #v #t20 Strip-tease express de 20 secondes, un vêtement chacun. Le groupe vote.
+d5 #k #c Bisou de 10 secondes entre vous deux : le premier qui craque et rit a perdu.
+d5 #c #t20 Danse lascive de 20 secondes pour {B}, chacun votre tour. {B} choisit.
+d5 Racontez votre fantasme le plus fou en 20 secondes. Le plus audacieux gagne.
+d5 #c Faites fondre un glaçon dans le cou de {B}. Le plus rapide gagne.
+d5 #k Embrassez {B} chacun votre tour. {B} désigne le meilleur baiser.
+d5 Mimez une scène torride de film, sans contact. Le groupe vote.
+d5 #c #t30 Collés-serrés pendant 30 secondes : le premier qui rougit a perdu.
+d5 Chuchotez à {B} ce que vous lui feriez si vous étiez seuls. {B} choisit le plus troublant.
+d5 #v Échangez un vêtement entre vous deux, le plus vite possible.
+q1 arrive toujours en retard ?
+q1 chante le plus faux ?
+q1 ferait le pire colocataire ?
+q1 survivrait le plus longtemps sur une île déserte ?
+q1 pleure le plus devant les films ?
+q1 est le plus mauvais perdant ?
+q1 passe le plus de temps sur son téléphone ?
+p1 a envoyé le premier message ?
+p1 vole le plus la couette ?
+p1 gagne le plus souvent les disputes ?
+p1 cuisine le mieux ?
+q2 drague le plus sans s'en rendre compte ?
+q2 tombe amoureux le plus facilement ?
+q2 a le plus d'ex ?
+q2 est le plus jaloux ?
+q2 danse le mieux ?
+q2 rougit le plus vite ?
+p2 a fait le premier pas ?
+p2 a dit « je t'aime » en premier ?
+p2 se fait pardonner le plus souvent ?
+p2 est le plus romantique ?
+q3 embrasse le mieux ?
+q3 a le plus de charme ?
+q3 a eu le plus de coups d'un soir ?
+q3 est le plus tactile ?
+q3 ose le plus en soirée ?
+p3 a le plus envie de l'autre en ce moment ?
+p3 prend le plus souvent l'initiative ?
+p3 a le regard le plus coquin ?
+p3 envoie les messages les plus chauds ?
+p3 est le plus câlin au réveil ?
+q4 a le plus d'imagination au lit ?
+q4 l'a déjà fait dans le lieu le plus fou ?
+q4 serait le plus partant pour un plan à trois ?
+q4 fait le plus de bruit ?
+q4 a le plus de fantasmes inavoués ?
+p4 a le plus d'endurance ?
+p4 aime le plus mener la danse ?
+p4 a eu l'idée de notre endroit le plus fou ?
+p4 craque le plus vite quand l'autre le chauffe ?
+p4 aime le plus se faire désirer ?
+q5 serait le plus partant pour un club libertin ?
+q5 a le plus de jouets coquins ?
+q5 a déjà fait le truc le plus osé ?
+q5 tiendrait le moins longtemps sans câlin ?
+q5 a le plus de partenaires au compteur ?
+p5 a le fantasme le plus inavouable ?
+p5 réclame le plus souvent un deuxième round ?
+p5 serait le plus partant pour le faire dehors ?
+p5 aime le plus les jeux de rôle ?
+p5 a le plus envie d'essayer quelque chose de nouveau ?
+j1 La pire excuse pour arriver en retard.
+j1 Le pire cadeau d'anniversaire possible.
+j1 Le nom de ton futur groupe de musique.
+j1 Ce que tu ferais avec un million d'euros, en une phrase.
+j1 Le super-pouvoir le plus nul du monde.
+j1 Le titre du film de ta vie.
+j1 Le plat le plus immonde que tu puisses inventer.
+j1 Tes derniers mots de héros dans un film d'action.
+j1 Le slogan de ta campagne présidentielle.
+j1 Ce que tu emportes sur une île déserte, et pourquoi.
+j2 La pire phrase de drague jamais inventée.
+j2 Ta technique pour fuir un rendez-vous raté.
+j2 Le pire endroit pour un premier rendez-vous.
+j2 Le message parfait à envoyer à ton crush à 2 h du matin.
+j2 Ta bio idéale sur une appli de rencontre, en une phrase.
+j2 La pire raison de quitter quelqu'un.
+j2 Le surnom le plus gênant à donner à son amoureux.
+j2 Ce qu'il ne faut jamais dire à sa belle-famille.
+j2 Ton plan pour reconquérir un ex, en une phrase.
+j2 La pire excuse pour avoir oublié un anniversaire de couple.
+j3 Le compliment le plus sexy que tu puisses faire à quelqu'un ici.
+j3 Ce que tu murmures à l'oreille pour faire craquer.
+j3 Le meilleur endroit pour un premier baiser.
+j3 Ton baiser idéal, décrit en une phrase.
+j3 La tenue qui te fait le plus d'effet.
+j3 La phrase qui t'a déjà fait fondre.
+j3 Ton programme pour une soirée parfaite à deux.
+j3 Le texto le plus chaud possible, sans un seul gros mot.
+j3 Ce qui est le plus séduisant chez quelqu'un, en un mot.
+j3 Ton geste de séduction imparable.
+j4 Le pire endroit pour faire l'amour.
+j4 Le nom de ta marque de lingerie.
+j4 Le titre du film coquin de ta vie.
+j4 La pire phrase à dire au lit.
+j4 Le meilleur prétexte pour faire monter quelqu'un chez toi.
+j4 La première chose que tu fais en entrant dans la chambre.
+j4 Le fantasme le plus étrange que tu puisses imaginer.
+j4 La musique parfaite pour une nuit torride.
+j4 Le surnom le plus coquin que tu puisses donner.
+j4 Ton conseil d'expert pour faire frissonner.
+j5 Ta nuit idéale en trois mots.
+j5 Le jouet coquin que tu inventerais.
+j5 Le message le plus brûlant que tu pourrais envoyer ce soir, sans gros mot.
+j5 Le lieu le plus fou où tu aimerais le faire.
+j5 Le scénario de jeu de rôle parfait.
+j5 Ton vœu au génie de la lampe, valable une seule nuit.
+j5 La règle que tu ajouterais dans un club libertin.
+j5 Ton fantasme, résumé en un titre de film.
+j5 Ce que tu ferais avec une heure, un lit et un bandeau.
+j5 La phrase qui annonce que la nuit va être longue.
+e3 norefuse Pas de refus | Pendant 3 tours : jokers bloqués et un refus coûte le double. Dire stop reste toujours possible.
+e3 double Gages doublés | Pendant 3 tours, chaque pénalité compte double : points perdus comme gorgées.
+e3 bonus Points doublés | Pendant 3 tours, chaque point gagné compte double. C'est le moment d'oser.
+e0 swap Chaises musicales | Tout le monde se lève et change de place, maintenant !
+e1 delegate Délégation | Au prochain tour, le joueur choisit qui fera sa carte à sa place.
+e2 actions Que des actions | Pendant 2 tours, pas de vérité : action pour tout le monde.
+e2 truths Heure de vérité | Pendant 2 tours, que des vérités. Interdit de mentir.
+e2 mirror Effet miroir | Pendant 2 tours, celui qui lit la carte la fait aussi.
+e3 whisper Chuchotements | Pendant 3 tours, tout le monde chuchote. Qui parle fort boit une gorgée ou perd un point.
+e3 names Sans prénom | Pendant 3 tours, interdit de dire un prénom. Chaque prénom prononcé : une gorgée ou un point en moins.
+e0 heat Coup de chaud | La température monte d'un cran, tout de suite.
+e0 cool Pause fraîcheur | Un verre d'eau pour tout le monde, et la température baisse d'un cran.
+e0 king Le roi de la soirée | Le joueur en tête des scores donne un ordre (gentil) à qui il veut.
+e3 accent Accent obligatoire | Pendant 3 tours, tout le monde parle avec l'accent de son choix.
+e2 compliment Pluie de compliments | Pendant 2 tours, avant chaque carte, le joueur reçoit un compliment sincère.
+e3 statue Statue ! | Pendant 3 tours, n'importe qui peut crier « Statue ! ». Le dernier à se figer prend un petit gage.
+e1 jackpot Jackpot | Au prochain tour, celui qui réussit sa carte gagne 5 points de plus.
 `;
 const WYR=[],BOMB=[],MISS=[];
 RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([wbm])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2];if(m[1]==='w'){const[a,b]=m[3].split('|').map(s=>s.trim());WYR.push({lv,a,b})}else if(m[1]==='b')BOMB.push({lv,tx:m[3]});else MISS.push({lv,tx:m[3]})});
+const DUEL=[],QUI=[],JUGE=[],EVENTS=[];
+RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([dqpje])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2],k=m[1];
+  if(k==='d'){const t=m[3].match(/^((?:#\w+\s*)*)(.+)$/),c={lv,tx:t[2].trim()};(t[1].match(/#\w+/g)||[]).forEach(x=>{x=x.slice(1);if(x[0]==='t')c.t=+x.slice(1);else c[x]=1});DUEL.push(c)}
+  else if(k==='q'||k==='p')QUI.push({lv,tx:m[3],cp:k==='p'});
+  else if(k==='j')JUGE.push({lv,tx:m[3]});
+  else{const e=m[3].match(/^(\w+)\s+(.+?)\s*\|\s*(.+)$/);if(e)EVENTS.push({n:lv,k:e[1],name:e[2],tx:e[3]})}});
 const LV=[null,
  {n:'Fun',c:'#ffc93c',d:'#f08a12',i:'#2a0a12'},
  {n:'Soft',c:'#ffa04a',d:'#e5561c',i:'#2a0a12'},
@@ -1361,7 +1557,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let uid=Date.now();
 const mk=(name,g,likes)=>({id:'p'+(uid++),name,g,likes,lim:{k:0,v:0,c:0}});
-const DEF={mode:'amis',players:[mk('Léa','F','H'),mk('Hugo','H','F'),mk('Inès','F','T'),mk('Sami','H','F')],couple:[mk('Camille','F','H'),mk('Noah','H','F')],lvMin:1,lvMax:3,auto:true,step:2,drink:false,wheel:true,jokers:2,sound:true,game:'classic',missions:false};
+const DEF={mode:'amis',players:[mk('Léa','F','H'),mk('Hugo','H','F'),mk('Inès','F','T'),mk('Sami','H','F')],couple:[mk('Camille','F','H'),mk('Noah','H','F')],lvMin:1,lvMax:3,auto:true,step:2,drink:false,wheel:true,jokers:2,sound:true,game:'classic',missions:false,events:false,goal:30};
 let S=Object.assign({},DEF,store.get('fievre.setup.v1',{}));
 let CUSTOM=store.get('fievre.custom.v1',[]);
 let G=null,view='setup';
@@ -1399,7 +1595,10 @@ function renderSetup(){
   $('#o-auto').checked=S.auto;$('#o-step').value=S.step;$('#o-step').closest('.row').hidden=!S.auto;
   $('#o-drink').checked=S.drink;$('#o-wheel').checked=S.wheel;$('#o-sound').checked=S.sound;
   $('#jokN').textContent=S.jokers;
+  document.querySelectorAll('#games button').forEach(b=>{const gm=b.dataset.gm;b.hidden=(gm==='duel'&&!amis)||(gm==='judge'&&(!amis||P.length<3))});
+  const gb=$(`#games [data-gm="${S.game}"]`);if(!gb||gb.hidden){S.game='classic';save()}
   document.querySelectorAll('#games button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===S.game));
+  $('#goalRow').hidden=S.game!=='race';$('#goalN').textContent=S.goal;$('#o-events').checked=S.events;
   $('#o-missions').checked=S.missions;$('#missRow').hidden=!amis;
   $('#resumeBtn').hidden=!G;
   $('#startBtn').textContent=G?'Nouvelle partie':'Lancer la partie';
@@ -1416,6 +1615,7 @@ $('#setup').addEventListener('click',e=>{
     case 'max':S.lvMax=+b.dataset.l;if(S.lvMin>S.lvMax)S.lvMin=S.lvMax;break;
     case 'min':S.lvMin=+b.dataset.l;break;
     case 'jok':S.jokers=Math.max(0,Math.min(5,S.jokers+(+b.dataset.d)));break;
+    case 'goal':S.goal=Math.max(10,Math.min(100,S.goal+(+b.dataset.d)));break;
     case 'custom':openCustom();return;
     case 'resume':show('game');renderThermo();return;
     case 'start':launch();return;
@@ -1445,7 +1645,7 @@ $('#gateNo').onclick=()=>{ov('gateOv',false);S.lvMax=2;S.lvMin=Math.min(S.lvMin,
 /* ---------- Partie ---------- */
 const maxLv=()=>G.adult?5:2;
 function begin(adult){
-  G={adult,lv:S.lvMin,turn:0,count:0,round:0,idx:-1,lastGroup:0,used:[],score:{},jok:{},forced:null,rot:0,card:null,group:null};
+  G={adult,lv:S.lvMin,turn:0,count:0,round:0,idx:-1,lastGroup:0,used:[],score:{},jok:{},forced:null,rot:0,card:null,group:null,ev:null,lastEv:0,goal:S.goal,jidx:-1,u:{},over:false};
   plist().forEach(p=>{G.score[p.id]=0;G.jok[p.id]=S.jokers});
   G.miss=null;
   if(S.missions&&S.mode==='amis'&&plist().length>=3){G.miss={};G.mused=[];plist().forEach(newMission)}
@@ -1457,29 +1657,41 @@ function renderThermo(){
   const L=LV[G.lv];$('#tour').textContent='Tour '+Math.max(1,G.round+1);
   $('#thermo').innerHTML=`<span class="bulb" style="--c:${L.c}"></span><div class="tube" role="img" aria-label="Température : ${L.n}">${[1,2,3,4,5].map(l=>`<i class="${l<=G.lv?'on':''}" style="--c:${LV[l].c}"></i>`).join('')}</div>
    <button class="tb" data-t="-1" aria-label="Baisser la température">−</button><b class="lvn">${L.n}</b><button class="tb" data-t="1" aria-label="Monter la température">+</button>`;
+  renderEv();
 }
 $('#thermo').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=G.lv+(+b.dataset.t);if(n<1)return;if(n>maxLv()){toast(G.adult?'Déjà au maximum':'Hot et au-delà : réservé aux adultes, à activer dans les réglages');return}beep(n>G.lv?880:440);G.lv=n;renderThermo()});
 $('#quitBtn').onclick=()=>{clearTimer();clearBomb();show('setup');renderSetup()};
 $('#scoresBtn').onclick=openScores;
 
-function nextTurn(){
-  clearTimer();clearBomb();G.card=null;G.group=null;G.wyr=null;G.bomb=null;$('#back').classList.remove('boom','lit');
+function nextTurn(skipEv){
+  clearTimer();clearBomb();G.card=null;G.group=null;G.wyr=null;G.bomb=null;G.duel=null;G.qui=null;G.jq=null;G.liar=null;G.lose=null;G.isForced=false;
+  $('#back').classList.remove('boom','lit');$('#bar').classList.remove('duo');$('#bar').innerHTML='';
+  G.u=G.u||{};if(G.goal==null)G.goal=S.goal;if(G.lastEv==null)G.lastEv=0;
+  if(S.game==='race'&&(G.over||plist().some(p=>G.score[p.id]>=G.goal)))return showVictory();
   const P=plist(),n=P.length;
   if(G.forced){const i=P.findIndex(p=>p.id===G.forced);G.forced=null;if(i>=0)return showPlayer(i,true)}
+  if(!skipEv&&evTick())return;
   G.turn++;
   if(S.game==='classic'&&S.mode==='amis'&&n>=3&&G.turn-G.lastGroup>=4&&Math.random()<.55){G.lastGroup=G.turn;return showGroup()}
   G.count++;
-  if(G.count>1&&(G.count-1)%n===0){G.round++;renderThermo();if(S.auto&&G.round%S.step===0&&G.lv<Math.min(S.lvMax,maxLv())){G.lv++;renderThermo();toast(`La température monte : <b>${LV[G.lv].n}</b>`);beep(880,.3);buzz([40,60,40])}}
+  if(G.count>1&&(G.count-1)%n===0){G.round++;renderThermo();if(S.game!=='race'&&S.auto&&G.round%S.step===0&&G.lv<Math.min(S.lvMax,maxLv())){G.lv++;renderThermo();toast(`La température monte : <b>${LV[G.lv].n}</b>`);beep(880,.3);buzz([40,60,40])}}
   if(S.game==='wyr')return showWyr();
   if(S.game==='bomb')return showBomb();
+  if(S.game==='duel'&&S.mode==='amis')return showDuel();
+  if(S.game==='qui')return showQui();
+  if(S.game==='judge'&&S.mode==='amis'&&n>=3)return showJudge();
   if(S.wheel&&S.mode==='amis'){let i;do{i=Math.floor(Math.random()*n)}while(n>1&&i===G.idx);spin(i,()=>showPlayer(i))}
   else showPlayer((G.idx+1)%n);
 }
 function showPlayer(i,forced){
-  G.idx=i;const p=cur();
-  $('#card').classList.remove('flip');
-  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">${forced?'Élu par le groupe':'C’est à'}</p><h2 class="who">${esc(p.name)}</h2><p class="meta">${plural(G.score[p.id],'point')} · ${plural(G.jok[p.id],'joker')}</p></div>`;
-  $('#bar').innerHTML=forced?`<button class="btn act wide" data-g="a">Action obligatoire</button>`:`<button class="btn act" data-g="a">Action</button><button class="btn ver" data-g="v">Vérité</button><button class="btn rnd" data-g="r">Au hasard</button>`;
+  G.idx=i;G.isForced=!!forced;const p=cur();
+  $('#card').classList.remove('flip');$('#bar').classList.remove('duo');
+  const race=S.game==='race'&&!forced,liar=S.game==='liar'&&!forced;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">${forced?'Élu par le groupe':liar?'Le Menteur : c’est à':'C’est à'}</p><h2 class="who">${esc(p.name)}</h2><p class="meta">${race?`${G.score[p.id]} / ${G.goal} points`:plural(G.score[p.id],'point')} · ${plural(G.jok[p.id],'joker')}</p>${race?'<p class="meta" style="margin-top:6px">Choisis ton niveau : une action rapporte 2 points par niveau, une vérité 1 point par niveau.</p>':''}</div>`;
+  $('#bar').innerHTML=forced?`<button class="btn act wide" data-g="a">Action obligatoire</button>`
+   :race?`<p class="ask">Choisis ton niveau</p>`+[1,2,3,4,5].filter(l=>l<=Math.min(S.lvMax,maxLv())).map(l=>`<button class="btn" data-rl="${l}" style="background:${LV[l].c};color:${LV[l].i}">${LV[l].n}</button>`).join('')
+   :liar?`<button class="btn act wide" data-x="lread">Lire ma vérité</button>`
+   :`<button class="btn act" data-g="a">Action</button><button class="btn ver" data-g="v">Vérité</button><button class="btn rnd" data-g="r">Au hasard</button>`;
 }
 const okFor=(p,c)=>!(c.k&&p.lim.k)&&!(c.v&&p.lim.v)&&!(c.c&&p.lim.c);
 const likes=(a,b)=>a.likes==='T'||(b.g!=='X'&&a.likes===b.g);
@@ -1501,6 +1713,7 @@ function pick(ty){
 }
 function choose(ty){
   if(ty==='r')ty=Math.random()<.5?'a':'v';
+  if(!G.isForced){const w=evOn('actions')?'a':evOn('truths')?'v':ty;if(w!==ty){ty=w;toast(`Événement : ${ty==='a'?'que des actions':'que des vérités'}`)}}
   let r=pick(ty);
   if(!r){const o=ty==='a'?'v':'a';r=pick(o);if(r){toast('Plus de carte compatible de ce type : on passe en '+(o==='a'?'Action':'Vérité'));ty=o}}
   if(!r){toast('Aucune carte compatible avec vos limites à ce niveau. Changez la température.');return}
@@ -1508,7 +1721,8 @@ function choose(ty){
   renderBack(r,ty);
   $('#card').classList.add('flip');beep(520,.15);buzz(20);
   const p=cur();
-  $('#bar').innerHTML=`<button class="btn act" data-r="done">C’est fait</button><button class="btn ver" data-r="joker"${G.jok[p.id]>0?'':' disabled'}>Joker (${G.jok[p.id]})</button><button class="btn rnd" data-r="no">Je refuse</button>`;
+  const nr=evOn('norefuse');$('#bar').classList.remove('duo');
+  $('#bar').innerHTML=`<button class="btn act" data-r="done">C’est fait</button><button class="btn ver" data-r="joker"${G.jok[p.id]>0&&!nr?'':' disabled'}>Joker (${G.jok[p.id]})</button><button class="btn rnd" data-r="no">${nr?'Refus ×2':'Je refuse'}</button>`;
 }
 function renderBack({c,A,B},ty){
   const L=LV[c.lv],J=cur(),b=$('#back'),nm=p=>`<b>${esc(p.name)}</b>`;
@@ -1529,6 +1743,8 @@ $('#back').addEventListener('click',e=>{
   if(v){G.group.votes[v.dataset.vote]=(G.group.votes[v.dataset.vote]||0)+1;v.querySelector('b').textContent=G.group.votes[v.dataset.vote];beep(560,.06);return}
   const wb=e.target.closest('[data-wp]');
   if(wb){G.wyr.ch[wb.dataset.wp]=wb.dataset.o;wb.parentNode.querySelectorAll('button').forEach(x=>{const on=x===wb;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});beep(560,.05);return}
+  const dv=e.target.closest('[data-dv]');
+  if(dv&&G.duel){const id=dv.dataset.dv;G.duel.v[id]=(G.duel.v[id]||0)+1;dv.querySelector('b').textContent=G.duel.v[id];beep(560,.06);return}
   const d=e.target.closest('[data-did]');
   if(d){const id=d.dataset.did;G.group.did[id]=!G.group.did[id];d.classList.toggle('on',G.group.did[id]);d.setAttribute('aria-pressed',G.group.did[id]);return}
 });
@@ -1542,9 +1758,25 @@ $('#bar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.g)return choose(b.dataset.g);
   const p=G.idx>=0?cur():null;
-  if(b.dataset.r==='done'){const pts=G.card.lv*(G.card.ty==='a'?2:1);G.score[p.id]+=pts;toast(`+${pts} pour ${esc(p.name)}`);beep(780,.15);return nextTurn()}
-  if(b.dataset.r==='joker'){if(G.jok[p.id]<1)return;G.jok[p.id]--;let m;if(S.drink)m=`${esc(p.name)} boit 1 gorgée`;else{G.score[p.id]-=1;m=`Joker : −1 pour ${esc(p.name)}`}toast(m+', nouvelle carte');return choose(G.card.ty)}
-  if(b.dataset.r==='no'){const lv=G.card.lv;let m;if(S.drink)m=`${esc(p.name)} boit ${lv+1} gorgées`;else{G.score[p.id]-=lv*2;m=`−${lv*2} pour ${esc(p.name)}. Le groupe lui choisit un petit gage`}toast(m);buzz(80);return nextTurn()}
+  if(b.dataset.r==='done'){let pts=gain(G.card.lv*(G.card.ty==='a'?2:1)),jp='';if(evOn('jackpot')){pts+=5;jp=' (jackpot !)';G.ev=null;renderEv()}G.score[p.id]+=pts;toast(`+${pts} pour ${esc(p.name)}${jp}`);beep(780,.15);return nextTurn()}
+  if(b.dataset.r==='joker'){if(G.jok[p.id]<1||evOn('norefuse'))return;G.jok[p.id]--;const k=pen(1);let m;if(S.drink)m=`${esc(p.name)} boit ${plural(k,'gorgée')}`;else{G.score[p.id]-=k;m=`Joker : −${k} pour ${esc(p.name)}`}toast(m+', nouvelle carte');return choose(G.card.ty)}
+  if(b.dataset.r==='no'){const lv=G.card.lv,x=evOn('norefuse')?2:1;let m;if(S.drink)m=`${esc(p.name)} boit ${pen(lv+1)*x} gorgées`;else{const k=pen(lv*2)*x;G.score[p.id]-=k;m=`−${k} pour ${esc(p.name)}. Le groupe lui choisit un petit gage`}toast(m);buzz(80);return nextTurn()}
+  if(b.dataset.rl){G.lv=+b.dataset.rl;renderThermo();beep(500+G.lv*80,.12);$('#bar').innerHTML=`<p class="ask">${LV[G.lv].n} : action +${gain(G.lv*2)}, vérité +${gain(G.lv)}</p><button class="btn act" data-g="a">Action</button><button class="btn ver" data-g="v">Vérité</button><button class="btn rnd" data-g="r">Au hasard</button>`;return}
+  const x=b.dataset.x;
+  if(x==='evgo')return nextTurn(true);
+  if(x==='next')return nextTurn();
+  if(x==='lread')return liarRead();
+  if(b.dataset.lg)return liarVote(b.dataset.lg);
+  if(b.dataset.lr)return liarReveal(b.dataset.lr);
+  if(x==='dshow'){$('#card').classList.add('flip');beep(520,.15);buzz(20);bar(`<button class="btn act wide" data-x="dres">Résultat du duel</button>`);return}
+  if(x==='dres')return duelResult();
+  if(b.dataset.lose)return loseRes(b.dataset.lose);
+  if(x==='qgo')return quiPick();
+  if(b.dataset.qc)return quiChoose(b.dataset.qc);
+  if(b.dataset.jb)return judgeBest(b.dataset.jb);
+  if(b.dataset.jw)return judgeWorst(b.dataset.jw);
+  if(x==='again')return begin(G.adult);
+  if(x==='home'){show('setup');renderSetup();return}
   if(b.dataset.x==='vres')return voteResult();
   if(b.dataset.x==='nres')return neverResult();
   if(b.dataset.x==='wres')return wyrResult();
@@ -1575,8 +1807,8 @@ function voteResult(){
 }
 function neverResult(){
   const ids=Object.keys(G.group.did).filter(i=>G.group.did[i]);
-  if(!S.drink)ids.forEach(i=>G.score[i]-=1);
-  toast(ids.length?ids.map(i=>esc(byId(i).name)).join(', ')+(S.drink?(ids.length>1?' boivent':' boit')+' une gorgée':' : −1'):'Que des anges ici…');
+  const k=pen(1);if(!S.drink)ids.forEach(i=>G.score[i]-=k);
+  toast(ids.length?ids.map(i=>esc(byId(i).name)).join(', ')+(S.drink?(ids.length>1?' boivent ':' boit ')+plural(k,'gorgée'):' : −'+k):'Que des anges ici…');
   nextTurn();
 }
 
@@ -1603,14 +1835,14 @@ function wyrResult(){
   const names=a=>a.map(p=>esc(p.name)).join(', ');
   if(S.mode==='couple'){
     if(A.length&&B.length){toast('Pas d’accord ! Chacun défend son choix, puis bisou de réconciliation');buzz(60)}
-    else{P.forEach(p=>G.score[p.id]+=lv);toast(`Même choix : +${lv} chacun`)}
+    else{const g=gain(lv);P.forEach(p=>G.score[p.id]+=g);toast(`Même choix : +${g} chacun`)}
     return nextTurn();
   }
-  if(!A.length||!B.length){P.forEach(p=>G.score[p.id]+=1);toast('Unanimité : +1 pour tout le monde');return nextTurn()}
+  if(!A.length||!B.length){const g=gain(1);P.forEach(p=>G.score[p.id]+=g);toast(`Unanimité : +${g} pour tout le monde`);return nextTurn()}
   if(A.length===B.length){toast('Égalité parfaite : personne ne trinque');return nextTurn()}
   const [maj,min]=A.length>B.length?[A,B]:[B,A];
-  maj.forEach(p=>G.score[p.id]+=lv);
-  let m=S.drink?`${names(min)} ${min.length>1?'boivent':'boit'} ${plural(lv,'gorgée')}`:(min.forEach(p=>G.score[p.id]-=lv),`${names(min)} : −${lv}`);
+  const g=gain(lv),k=pen(lv);maj.forEach(p=>G.score[p.id]+=g);
+  let m=S.drink?`${names(min)} ${min.length>1?'boivent':'boit'} ${plural(k,'gorgée')}`:(min.forEach(p=>G.score[p.id]-=k),`${names(min)} : −${k}`);
   if(min.length===1){G.forced=min[0].id;m+=`. Seul contre tous : action obligatoire !`}
   toast(m);buzz(60);nextTurn();
 }
@@ -1679,6 +1911,217 @@ $('#missList').addEventListener('pointerdown',e=>{const t=e.target.closest('[dat
 $('#missList').addEventListener('keydown',e=>{const t=e.target.closest('[data-mt]');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.classList.add('show')}});
 $('#missList').addEventListener('keyup',()=>document.querySelectorAll('#missList .mt.show').forEach(x=>x.classList.remove('show')));
 
+/* ---------- Outils des nouveaux modes ---------- */
+const GOLD={c:'#ffc93c',d:'#ff5b2e',i:'#2a0a12'};
+function bar(html,two){const b=$('#bar');b.classList.toggle('duo',!!two);b.innerHTML=html}
+function fresh(k,pool){G.u=G.u||{};let u=G.u[k]=G.u[k]||[];if(pool.length&&pool.every(x=>u.includes(x.tx)))u=G.u[k]=u.filter(t=>!pool.some(x=>x.tx===t));return shuffle(pool.filter(x=>!u.includes(x.tx))).concat(shuffle(pool.filter(x=>u.includes(x.tx))))}
+function mark(k,x){const u=G.u[k];if(!u.includes(x.tx))u.push(x.tx)}
+function fillTx(tx,J,A,B){const nm=p=>p?`<b>${esc(p.name)}</b>`:'';return esc(tx).replace(/\{J\}/g,nm(J)).replace(/\{A\}/g,nm(A)).replace(/\{B\}/g,nm(B)).replace(/(^|\s)([dD])e <b>(?=[AEIOUYÉÈÊÂÎaeiouyéèh])/g,'$1$2’<b>').replace(/(^|\s)([lL])e <b>(?=[AEIOUYÉÈaeiouyéè])/g,'$1$2’<b>')}
+const pairKey=(a,b)=>[a.id,b.id].sort().join();
+function pairs(){
+  const P=plist(),r=[];for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)r.push(Math.random()<.5?[P[i],P[j]]:[P[j],P[i]]);
+  shuffle(r);const k=r.findIndex(([a,b])=>pairKey(a,b)===G.lastPair);if(k>=0&&r.length>1)r.push(r.splice(k,1)[0]);return r;
+}
+function outcome(title,line){
+  const m=$('#back .bk-mid');if(m)m.innerHTML=`<p class="txt">${title}</p>${line?`<p class="sub" style="margin-top:12px">${line}</p>`:''}`;
+  bar(`<button class="btn act wide" data-x="next">Tour suivant</button>`);
+}
+/* Le perdant choisit : gage donné par le gagnant (ou le juge), ou action obligatoire */
+function loserChoice(L,by,lv){
+  G.lose={id:L.id,by:by.name,lv};
+  bar(`<p class="ask">${esc(L.name)} a perdu. Au choix :</p><button class="btn ver" data-lose="g">Gage de ${esc(by.name)}</button><button class="btn act" data-lose="a">Action obligatoire</button>`,true);
+}
+function loseRes(k){
+  const L=byId(G.lose.id),by=G.lose.by;
+  if(k==='a'){G.forced=L.id;toast(`${esc(L.name)} : action obligatoire !`);buzz([60,40,60]);return nextTurn()}
+  outcome(`${esc(by)} choisit un gage pour ${esc(L.name)}`,`Un gage de niveau ${LV[G.lose.lv].n}, dans ses limites.${evOn('double')?' Événement en cours : gage doublé !':''}`);
+}
+
+/* ---------- Le Duel ---------- */
+function duelFit(c,X,Y){
+  if(!okFor(X,c)||!okFor(Y,c))return null;
+  const hasB=c.tx.includes('{B}');
+  if(!hasB)return intimate(c)&&!(likes(X,Y)&&likes(Y,X))?null:{B:null};
+  const cand=plist().filter(p=>p!==X&&p!==Y&&okFor(p,c)&&(!intimate(c)||(likes(X,p)&&likes(p,X)&&likes(Y,p)&&likes(p,Y))));
+  return cand.length?{B:rnd(cand)}:null;
+}
+function pickDuel(){
+  const prs=pairs();
+  for(let lv=G.lv;lv>=1;lv--){
+    const order=fresh('d',DUEL.filter(c=>c.lv===lv));
+    for(const [X,Y] of prs)for(const c of order){const f=duelFit(c,X,Y);if(f){mark('d',c);return{c,X,Y,B:f.B}}}
+  }
+  return null;
+}
+function showDuel(){
+  const r=pickDuel(),P=plist();
+  if(!r){toast('Aucun défi compatible avec vos limites : tour en Action ou vérité');return showPlayer((G.idx+1)%P.length)}
+  const {c,X,Y,B}=r,L=LV[c.lv],b=$('#back');
+  G.lastPair=pairKey(X,Y);G.idx=-1;G.duel={lv:c.lv,X:X.id,Y:Y.id,v:{}};
+  setLevelColors(b,L);
+  b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>Le duel</span></div>
+   <div class="bk-mid"><p class="sub">${esc(X.name)} contre ${esc(Y.name)}</p><p class="txt">${fillTx(c.tx,X,Y,B)}</p>
+   <p class="sub" style="margin-top:12px">${P.length>2?'Le groupe vote pour le gagnant : chacun touche un prénom.':'Mettez-vous d’accord et touchez le prénom du gagnant.'}</p>
+   <div class="votes">${[X,Y].map(p=>`<button data-dv="${p.id}"><span>${esc(p.name)}</span><b>0</b></button>`).join('')}</div></div>
+   ${c.t?`<button class="timer" id="timer" data-t="${c.t}">Lancer le chrono · ${fmt(c.t)}</button>`:''}`;
+  $('#card').classList.remove('flip');
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Duel</p><h2 class="who duo">${esc(X.name)}<small>contre</small>${esc(Y.name)}</h2><p class="meta">Le perdant prend un gage.</p></div>`;
+  beep(330,.2);beep(660,.2);buzz([40,40,40]);
+  bar(`<button class="btn act wide" data-x="dshow">Voir le défi</button>`);
+}
+function duelResult(){
+  const D=G.duel,X=byId(D.X),Y=byId(D.Y),a=D.v[X.id]||0,c=D.v[Y.id]||0;
+  if(!a&&!c){toast('Votez d’abord');return}
+  if(a===c){toast('Égalité : revanche, même défi !');D.v={};$('#back').querySelectorAll('[data-dv] b').forEach(x=>x.textContent='0');return}
+  const [W,L]=a>c?[X,Y]:[Y,X],pts=gain(D.lv*2);G.score[W.id]+=pts;
+  toast(`${esc(W.name)} gagne le duel : +${pts}`);beep(880,.25);
+  loserChoice(L,W,D.lv);
+}
+
+/* ---------- Qui de nous deux ? ---------- */
+function showQui(){
+  const P=plist(),[X,Y]=S.mode==='couple'?P:pairs()[0],couple=S.mode==='couple';
+  const q=fresh('q',QUI.filter(x=>x.lv===G.lv&&(couple||!x.cp)))[0];mark('q',q);
+  G.lastPair=pairKey(X,Y);G.idx=-1;G.qui={lv:G.lv,X:X.id,Y:Y.id,ch:{},step:0};
+  const L=LV[G.lv],b=$('#back');setLevelColors(b,L);
+  b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>Qui de nous deux ?</span></div>
+   <div class="bk-mid"><p class="sub">${esc(X.name)} et ${esc(Y.name)}</p><p class="txt">Qui de nous deux ${esc(q.tx)}</p>
+   <p class="sub" style="margin-top:14px" id="quiS"></p></div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Qui de nous deux ?</p><h2 class="who duo">${esc(X.name)}<small>et</small>${esc(Y.name)}</h2><p class="meta">Chacun répond en secret.</p></div>`;
+  $('#card').classList.add('flip');beep(500,.15);
+  quiStep();
+}
+function quiStep(){
+  const Q=G.qui,w=byId(Q.step?Q.Y:Q.X),o=byId(Q.step?Q.X:Q.Y);
+  $('#quiS').innerHTML=`Passe le téléphone à <b>${esc(w.name)}</b>. ${esc(o.name)} ne regarde pas l’écran.`;
+  bar(`<button class="btn act wide" data-x="qgo">Je suis ${esc(w.name)}, je choisis</button>`);
+}
+function quiPick(){
+  const Q=G.qui,X=byId(Q.X),Y=byId(Q.Y);
+  $('#quiS').textContent='Ton choix, en secret :';
+  bar(`<p class="ask">Qui de vous deux ?</p>${[X,Y].map(p=>`<button class="btn ver" data-qc="${p.id}">${esc(p.name)}</button>`).join('')}`,true);
+}
+function quiChoose(id){
+  const Q=G.qui;Q.ch[Q.step?Q.Y:Q.X]=id;Q.step++;beep(560,.06);buzz(15);
+  if(Q.step<2)return quiStep();
+  const X=byId(Q.X),Y=byId(Q.Y),a=byId(Q.ch[X.id]),c=byId(Q.ch[Y.id]);
+  const list=`<ul class="res"><li><span>${esc(X.name)}</span><b>${esc(a.name)}</b></li><li><span>${esc(Y.name)}</span><b>${esc(c.name)}</b></li></ul>`;
+  let t,l;
+  if(a===c){const g=gain(Q.lv);G.score[X.id]+=g;G.score[Y.id]+=g;t='D’accord !';l=`C’est ${esc(a.name)}, sans discussion : +${g} chacun.`;beep(880,.25)}
+  else{const k=pen(Q.lv);t='Pas d’accord !';
+    if(S.drink)l=`Chacun défend sa version, puis vous buvez ${plural(k,'gorgée')} chacun.`;
+    else{G.score[X.id]-=k;G.score[Y.id]-=k;l=`Chacun défend sa version : −${k} chacun, et ${S.mode==='couple'?'chacun choisit un petit gage pour l’autre':'le groupe vous choisit un petit gage'}.`}
+    buzz(80)}
+  const m=$('#back .bk-mid');m.querySelector('#quiS').remove();m.insertAdjacentHTML('beforeend',list+`<p class="txt" style="margin-top:14px">${t}</p><p class="sub" style="margin-top:6px">${l}</p>`);
+  bar(`<button class="btn act wide" data-x="next">Tour suivant</button>`);
+}
+
+/* ---------- Le Juge ---------- */
+function showJudge(){
+  const P=plist();G.jidx=((G.jidx??-1)+1)%P.length;const J=P[G.jidx];
+  const q=fresh('j',JUGE.filter(x=>x.lv===G.lv))[0];mark('j',q);
+  G.jq={lv:G.lv,J:J.id};G.idx=-1;
+  const L=LV[G.lv],b=$('#back');setLevelColors(b,L);
+  b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>Juge : ${esc(J.name)}</span></div>
+   <div class="bk-mid"><p class="sub">Chacun répond à voix haute :</p><p class="txt">${esc(q.tx)}</p>
+   <p class="sub" style="margin-top:14px">Tout le monde répond sauf ${esc(J.name)}. Puis ${esc(J.name)} touche le prénom de la meilleure réponse, et de la pire.</p></div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Le juge de la manche</p><h2 class="who">${esc(J.name)}</h2></div>`;
+  $('#card').classList.add('flip');beep(440,.2);
+  bar(`<p class="ask">${esc(J.name)}, la meilleure réponse ?</p>`+P.filter(p=>p!==J).map(p=>`<button class="btn ver" data-jb="${p.id}">${esc(p.name)}</button>`).join(''));
+}
+function judgeBest(id){
+  const W=byId(id),J=byId(G.jq.J),pts=gain(G.jq.lv*2);G.score[W.id]+=pts;G.jq.best=W.id;
+  toast(`Meilleure réponse : ${esc(W.name)}, +${pts}`);beep(880,.2);
+  const rest=plist().filter(p=>p!==J&&p!==W);
+  if(rest.length===1)return judgeWorst(rest[0].id);
+  bar(`<p class="ask">Et la pire ?</p>`+rest.map(p=>`<button class="btn rnd" data-jw="${p.id}">${esc(p.name)}</button>`).join(''));
+}
+function judgeWorst(id){loserChoice(byId(id),byId(G.jq.J),G.jq.lv)}
+
+/* ---------- Le Menteur ---------- */
+function liarRead(){
+  let r=pick('v'),k=0;while(r&&r.c.s&&++k<8)r=pick('v');
+  if(!r){toast('Aucune vérité compatible à ce niveau. Changez la température.');return}
+  G.card={ty:'v',lv:G.lv,id:r.c.id};G.liar={lv:r.c.lv,g:null};
+  renderBack(r,'v');
+  const b=$('#back');b.querySelector('.bk-top span:last-child').textContent='Le Menteur';
+  b.querySelector('.bk-mid').insertAdjacentHTML('beforeend',`<p class="sub" style="margin-top:14px">Réponds à voix haute. Tu peux dire la vérité… ou mentir.</p>`);
+  $('#card').classList.add('flip');beep(520,.15);buzz(20);
+  const o=plist().filter(p=>p!==cur());
+  bar(`<p class="ask">${S.mode==='couple'?esc(o[0].name)+', ton verdict ?':'Le groupe vote :'}</p><button class="btn act" data-lg="lie">Mensonge !</button><button class="btn ver" data-lg="true">C’est vrai</button>`,true);
+}
+function liarVote(g){
+  G.liar.g=g;beep(560,.06);
+  bar(`<p class="ask">${esc(cur().name)}, révèle la vérité :</p><button class="btn act" data-lr="lie">J’ai menti</button><button class="btn ver" data-lr="true">C’était vrai</button>`,true);
+}
+function liarReveal(r){
+  const J=cur(),lv=G.liar.lv,O=plist().filter(p=>p!==J),couple=S.mode==='couple',grp=couple?esc(O[0].name):'Le groupe';
+  let t,l;
+  if(G.liar.g===r){
+    if(r==='lie'){const k=pen(lv);t='Démasqué !';l=(S.drink?`${esc(J.name)} boit ${plural(k,'gorgée')}`:(G.score[J.id]-=k,`−${k} pour ${esc(J.name)}`))+`, et ${couple?grp+' lui choisit':'le groupe lui choisit'} un gage.`;buzz(80)}
+    else{const g=gain(lv);G.score[J.id]+=g;t='Vrai, et c’était cru';l=`+${g} pour ${esc(J.name)}.`;beep(780,.15)}
+  }else{
+    const g=gain(lv*2),k=pen(1);G.score[J.id]+=g;t=`${grp} s’est fait avoir !`;
+    l=`+${g} pour ${esc(J.name)}. `+(S.drink?(couple?`${grp} boit ${plural(k,'gorgée')}.`:`Tout le monde boit ${plural(k,'gorgée')}.`):(O.forEach(p=>G.score[p.id]-=k),couple?`−${k} pour ${grp}.`:`Tous les autres : −${k}.`));
+    beep(880,.25);
+  }
+  outcome(t,l);
+}
+
+/* ---------- Course à la chaleur ---------- */
+function showVictory(){
+  clearTimer();G.over=true;G.idx=-1;G.ev=null;renderEv();
+  const P=[...plist()].sort((a,b)=>G.score[b.id]-G.score[a.id]),W=P[0],L=P[P.length-1],b=$('#back');
+  setLevelColors(b,GOLD);b.classList.remove('boom','lit');
+  b.innerHTML=`<div class="bk-top"><span class="badge">Victoire</span><span>Course à la chaleur</span></div>
+   <div class="bk-mid"><p class="txt">${esc(W.name)} gagne la course !</p>
+   <ul class="res">${P.map(p=>`<li><span>${esc(p.name)}</span><b>${G.score[p.id]}</b></li>`).join('')}</ul>
+   <p class="sub" style="margin-top:12px">Gage final : ${esc(L.name)}, dernier, fait un gage choisi par ${esc(W.name)}.</p></div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Ligne d’arrivée</p><h2 class="who">${esc(W.name)}</h2></div>`;
+  $('#card').classList.add('flip');[660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*180));buzz([80,60,80,60,200]);
+  bar(`<button class="btn act" data-x="again">Rejouer</button><button class="btn ghost" data-x="home">Réglages</button>`,true);
+}
+
+/* ---------- Cartes événement ---------- */
+const EV_AMIS=['delegate','king'],EV_CARD=['actions','truths','mirror','delegate','jackpot'];
+const evOn=k=>!!(G&&G.ev&&G.ev.k===k);
+const gain=n=>evOn('bonus')?n*2:n;
+const pen=n=>evOn('double')?n*2:n;
+function evOk(e){
+  if(S.mode==='couple'&&EV_AMIS.includes(e.k))return false;
+  if(EV_CARD.includes(e.k)&&!['classic','race','liar'].includes(S.game))return false;
+  if(S.game==='liar'&&['actions','truths','mirror'].includes(e.k))return false;
+  if((e.k==='heat'||e.k==='cool')&&S.game==='race')return false;
+  if(e.k==='heat'&&G.lv>=Math.min(S.lvMax,maxLv()))return false;
+  if(e.k==='cool'&&G.lv<=1)return false;
+  return true;
+}
+function evTick(){
+  if(!S.events)return false;
+  if(G.ev){if(--G.ev.left<=0){toast(`Fin de l’événement : ${esc(G.ev.n)}`);G.ev=null}renderEv();return false}
+  if(G.turn-G.lastEv<4||Math.random()>.3)return false;
+  const pool=EVENTS.filter(evOk);if(!pool.length)return false;
+  G.lastEv=G.turn;showEvent(rnd(pool));return true;
+}
+function showEvent(e){
+  if(e.k==='heat'){G.lv++;renderThermo()}
+  if(e.k==='cool'){G.lv--;renderThermo()}
+  G.ev=e.n>0?{k:e.k,n:e.name,tx:e.tx,left:e.n}:null;G.idx=-1;
+  const b=$('#back');setLevelColors(b,GOLD);
+  b.innerHTML=`<div class="bk-top"><span class="badge">Événement</span><span>${e.n?plural(e.n,'tour'):'Tout de suite'}</span></div>
+   <div class="bk-mid"><p class="txt" style="font-family:'Titan One','Arial Black',sans-serif;font-weight:400;font-size:clamp(30px,8vw,40px)">${esc(e.name)}</p><p class="sub" style="margin-top:14px;font-size:17px">${esc(e.tx)}</p></div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Surprise</p><h2 class="who">Événement</h2></div>`;
+  $('#card').classList.add('flip');beep(990,.12);setTimeout(()=>beep(1320,.2),140);buzz([30,30,30,30,90]);
+  bar(`<button class="btn act wide" data-x="evgo">C’est parti</button>`);
+  renderEv();
+}
+function renderEv(){
+  const p=$('#evPill');if(!G||!G.ev){p.hidden=true;return}
+  p.hidden=false;p.innerHTML=`⚡ ${esc(G.ev.n)} · ${G.ev.left>1?G.ev.left+' tours restants':'dernier tour'}`;
+  p.setAttribute('aria-label',`Événement en cours : ${G.ev.n}, ${plural(G.ev.left,'tour')}. Toucher pour relire la règle`);
+}
+$('#evPill').onclick=()=>{if(G&&G.ev)toast(esc(G.ev.tx))};
+
 /* ---------- Roue ---------- */
 function spin(i,done){
   const P=plist(),n=P.length,seg=360/n,R=146,cx=150,cy=150;
@@ -1737,7 +2180,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 function start(d){
   if(d&&d.S){S=Object.assign({},DEF,d.S);G=d.G||null}
   renderSetup();
-  if(d&&d.view==='game'&&G){show('game');renderThermo();$('#missBtn').hidden=!G.miss;if(G.idx>=0)showPlayer(G.idx);else nextTurn()}
+  if(d&&d.view==='game'&&G){show('game');renderThermo();$('#missBtn').hidden=!G.miss;if(G.over)showVictory();else if(G.idx>=0)showPlayer(G.idx);else nextTurn()}
 }
 window.claude?.hot?.snapshot?.(()=>({S,G,view}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
