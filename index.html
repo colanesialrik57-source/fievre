@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0710">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fièvre">
+<title>Fièvre</title>
+<meta name="claude:search" content="Fièvre est un jeu d'action ou vérité pour soirées entre amis ou en couple. On entre les joueurs, leurs préférences et leurs limites, puis une roue désigne qui joue et une grande carte se retourne avec un gage ou une question. Cinq niveaux, de Fun à Extrême, avec une jauge de température qui monte au fil de la partie, sur un fond nuit lie-de-vin aux couleurs de braise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : une soirée qui chauffe, nocturne et joueuse
+   IDEA un thermomètre de fête : chaque tour fait monter le mercure d'un cran
+   PICTURE la grande carte à retourner, teintée selon le niveau, sous la jauge
+   COLOUR nuit lie-de-vin #1a0710, braise #ff5b2e, or #ffc93c, crème #fff3e6
+   TYPE Titan One pour les titres, Nunito pour le texte
+   LAYOUT une colonne de 560px au plus ; jauge en haut, carte au centre, boutons en bas, pareil sur téléphone */
+:root{color-scheme:dark;--bg:#1a0710;--bg2:#2a0d1a;--bg3:#3a1426;--ink:#fff3e6;--mute:#dcbcb2;--line:#4f1d31;--hot:#ff5b2e;--gold:#ffc93c;--crim:#b0103a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 55% at 50% 115%,#6a1024 0%,transparent 62%),radial-gradient(70% 40% at 100% -5%,#41102a 0%,transparent 70%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+.brand{display:flex;align-items:center;gap:14px;padding:8px 0 18px}
+.brand svg{width:56px;height:56px;flex:none}
+.brand h1{font-size:44px;color:var(--ink)}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.panel h3{font-size:22px;margin-bottom:12px}
+.install{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ff5b2e33,#b0103a33);border:1px solid #ff5b2e88;border-radius:18px;padding:12px;margin-bottom:14px}
+.install>div{flex:1;display:grid;gap:2px}
+.install span{font-size:14px;color:var(--mute)}
+.install .btn{min-height:46px;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:14px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:999px;min-height:46px;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--hot);color:#2a0a12}
+.pl{background:var(--bg3);border-radius:16px;padding:12px;margin-bottom:10px}
+.pl-top{display:flex;gap:8px;align-items:center}
+.pn{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px;font-weight:800;min-height:46px}
+.x{border:0;background:var(--bg);border-radius:12px;width:46px;height:46px;font-size:24px;line-height:1;color:var(--mute)}
+.pl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.pl-row label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;min-height:44px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;min-height:38px;color:var(--mute)}
+.chip.on{background:var(--ink);color:#2a0a12;border-color:var(--ink)}
+.add{width:100%;border:2px dashed var(--line);background:none;border-radius:16px;min-height:50px;font-weight:800;color:var(--mute)}
+.lvbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-radius:18px;overflow:hidden}
+.lv{border:0;min-height:76px;background:var(--c);color:#2a0a12;font-weight:900;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:.28;transition:opacity .2s}
+.lv.in{opacity:1}
+.lv:nth-child(n+3){color:#fff3e6}
+.lv small{font-size:12px;font-weight:800;opacity:.85}
+.lvtxt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+.lvtxt b{font-size:17px}
+.lvtxt span{font-size:13px;color:var(--mute)}
+.mini{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.mini .chip{padding:6px 10px;min-height:36px}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.sw:first-child{border-top:0}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:999px;background:var(--bg);border:1px solid var(--line);position:relative;margin:0;cursor:pointer}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .2s}
+.sw input:checked{background:var(--hot);border-color:var(--hot)}
+.sw input:checked::after{transform:translateX(20px);background:#fff3e6}
+.sw span{font-weight:700}
+.sw small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:700}
+.row select{width:auto}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:22px}
+.step b{min-width:1.5em;text-align:center;font-size:18px}
+.foot{position:sticky;bottom:0;padding:12px 0 4px;background:linear-gradient(transparent,var(--bg) 30%);display:grid;gap:8px}
+.btn{border:0;border-radius:999px;min-height:56px;padding:0 18px;font-weight:900;font-size:17px;white-space:nowrap}
+.btn.act{background:linear-gradient(180deg,#ff7a3c,var(--hot));color:#2a0a12}
+.btn.ver{background:var(--ink);color:#2a0a12}
+.btn.rnd,.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn.big{font-size:20px;min-height:62px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:active{transform:translateY(1px)}
+.small{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+/* jeu */
+.game{flex:1;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tour{font-weight:800;color:var(--mute);font-size:14px}
+.ib{border:1px solid var(--line);background:var(--bg2);border-radius:14px;min-width:46px;height:46px;font-weight:800;padding:0 12px}
+.thermo{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 4px}
+.bulb{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+.tube{flex:1;min-width:80px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;height:14px;border-radius:999px;overflow:hidden;background:var(--bg)}
+.tube i{background:var(--c);opacity:.18}
+.tube i.on{opacity:1}
+.lvn{font-weight:900;font-size:15px;min-width:4.6em;text-align:center;white-space:nowrap}
+.tb{border:0;background:none;width:30px;height:38px;font-size:20px;color:var(--mute);border-radius:10px}
+.stage{flex:1;display:grid;place-items:center;min-height:360px}
+.card{width:min(100%,440px);height:min(60svh,560px);min-height:340px;perspective:1400px}
+.inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,.8,.3,1.1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;padding:22px;display:flex;flex-direction:column;overflow:auto}
+.front{background:radial-gradient(90% 60% at 50% 100%,#ffc93c55,transparent 70%),linear-gradient(165deg,#ff6a35,#b0103a 70%,#5c0820);box-shadow:inset 0 0 0 2px #ffffff22,0 24px 50px -20px #000}
+.front svg.mark{position:absolute;right:-30px;bottom:-30px;width:70%;opacity:.16;pointer-events:none}
+.fr-in{margin:auto 0;position:relative}
+.lbl{margin:0;font-weight:800;font-size:18px;opacity:.9}
+.who{font-size:clamp(44px,13vw,72px);overflow-wrap:anywhere;margin:4px 0 10px}
+.meta{margin:0;font-weight:700;opacity:.85}
+.back{transform:rotateY(180deg);background:linear-gradient(165deg,var(--lc),var(--ld));color:var(--li);box-shadow:inset 0 0 0 2px #ffffff30,0 24px 50px -20px #000}
+.bk-top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px}
+.badge{font-family:"Titan One","Arial Black",sans-serif;font-size:20px}
+.bk-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0}
+.txt{font-weight:900;font-size:clamp(22px,5.6vw,29px);line-height:1.2;margin:0;text-wrap:balance}
+.txt b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.sub{margin:0 0 10px;font-weight:700;font-size:14px;opacity:.85}
+.timer{border:2px solid currentColor;background:#00000022;border-radius:999px;min-height:50px;font-weight:900;font-size:17px;width:100%}
+.timer.run{font-size:26px;font-variant-numeric:tabular-nums}
+.secret{position:relative;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:none}
+.secret .txt{filter:blur(14px);transition:filter .15s}
+.secret.show .txt{filter:none}
+.veil{position:absolute;inset:-8px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:#00000055;border:2px dashed currentColor;border-radius:18px;padding:14px;text-align:center}
+.veil b{font-family:"Titan One","Arial Black",sans-serif;font-size:24px;font-weight:400}
+.secret.show .veil{opacity:0}
+.votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.votes button{border:2px solid currentColor;background:#00000022;border-radius:14px;min-height:48px;font-weight:800;display:flex;justify-content:space-between;align-items:center;padding:0 12px;gap:6px}
+.votes button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.votes button.on{background:var(--li);color:var(--ld)}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bar .wide{grid-column:1/-1}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+/* calques */
+.ov{position:fixed;inset:0;background:#0d0308d9;display:grid;place-items:center;padding:16px;z-index:20}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:20px;width:min(100%,480px);max-height:90svh;overflow:auto}
+.sheet h3{font-size:26px;margin-bottom:8px}
+.sheet p{color:var(--mute);margin:0 0 14px}
+.sheet .btn{width:100%;margin-top:8px}
+.sheet label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.cl{list-style:none;padding:0;margin:14px 0 0}
+.cl li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.cl li span{flex:1}
+.cl li em{font-style:normal;font-size:12px;color:var(--mute);display:block}
+.sc{list-style:none;padding:0;margin:0}
+.sc li{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0}
+.sc .sn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .sb{height:14px;background:var(--bg);border-radius:999px;overflow:hidden}
+.sc .sb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--hot))}
+.sc .sv{font-variant-numeric:tabular-nums}
+.wheel{position:relative;width:min(84vw,340px);aspect-ratio:1}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel .rot{transition:transform 2.8s cubic-bezier(.15,.85,.2,1);transform-origin:50% 50%}
+.pin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--ink);filter:drop-shadow(0 3px 4px #0008)}
+.wtxt{text-align:center;font-family:"Titan One","Arial Black",sans-serif;font-size:26px;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--ink);color:#2a0a12;padding:12px 18px;border-radius:16px;font-weight:800;max-width:calc(100% - 32px);text-align:center;transition:transform .3s;z-index:30;box-shadow:0 10px 30px #0008}
+#toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.inner,.wheel .rot,#toast,.lv{transition:none}}
+@media (max-width:380px){.btn{font-size:15px;padding:0 10px}.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="setup" data-view="setup">
+  <header class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b0103a"/><stop offset=".55" stop-color="#ff5b2e"/><stop offset="1" stop-color="#ffc93c"/></linearGradient></defs><rect x="24" y="4" width="16" height="40" rx="8" fill="#3a1426" stroke="#fff3e6" stroke-width="3"/><rect x="29" y="14" width="6" height="32" rx="3" fill="url(#fl)"/><circle cx="32" cy="48" r="12" fill="url(#fl)" stroke="#fff3e6" stroke-width="3"/><path d="M32 41c3 3 5 5 5 8a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-5 1-7z" fill="#ffc93c"/></svg>
+    <div><h1>Fièvre</h1><p>Action ou vérité, de plus en plus chaud</p></div>
+  </header>
+
+  <div class="install" id="installBox" hidden>
+    <div><b>Installe Fièvre sur ton téléphone</b><span id="installTxt">Icône sur l'écran d'accueil, plein écran, et ça marche sans réseau.</span></div>
+    <button class="btn act" id="installBtn" hidden>Installer</button>
+    <button class="x" id="installX" aria-label="Masquer">×</button>
+  </div>
+
+  <div class="seg" id="modeSeg">
+    <button data-act="mode" data-m="amis">Entre amis</button>
+    <button data-act="mode" data-m="couple">En couple</button>
+  </div>
+
+  <div class="panel">
+    <h3>Les joueurs</h3>
+    <div id="players"></div>
+    <button class="add" data-act="add" id="addBtn">+ Ajouter un joueur</button>
+    <p class="small">Prénoms d'exemple : remplace-les par les vôtres. Les limites de chacun sont toujours respectées.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Température</h3>
+    <div class="lvbar" id="lvbar"></div>
+    <div class="lvtxt"><b id="lvtxt"></b><span>Touche un niveau pour fixer le maximum</span></div>
+    <div class="mini" id="lvmin"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Options</h3>
+    <label class="sw"><input type="checkbox" id="o-auto" data-o="auto"><span>La température monte toute seule<small>On part du niveau de départ et on grimpe jusqu'au maximum</small></span></label>
+    <label class="row" for="o-step">Elle monte tous les
+      <select id="o-step" data-o="step"><option value="1">1 tour</option><option value="2">2 tours</option><option value="3">3 tours</option></select></label>
+    <label class="sw"><input type="checkbox" id="o-drink" data-o="drink"><span>Mode boisson<small>Jokers et refus se paient en gorgées</small></span></label>
+    <label class="sw"><input type="checkbox" id="o-wheel" data-o="wheel"><span>Roue du destin<small>La roue choisit qui joue (entre amis)</small></span></label>
+    <label class="sw"><input type="checkbox" id="o-sound" data-o="sound"><span>Sons et vibrations</span></label>
+    <div class="row">Jokers par joueur
+      <div class="step"><button data-act="jok" data-d="-1" aria-label="Un joker de moins">−</button><b id="jokN"></b><button data-act="jok" data-d="1" aria-label="Un joker de plus">+</button></div></div>
+  </div>
+
+  <div class="foot">
+    <button class="btn ghost" data-act="custom" id="customBtn">Mes cartes</button>
+    <button class="btn ghost" data-act="resume" id="resumeBtn" hidden>Reprendre la partie</button>
+    <button class="btn act big" data-act="start" id="startBtn">Lancer la partie</button>
+  </div>
+</section>
+
+<section id="gameView" class="game" data-view="game" hidden>
+  <div class="top">
+    <button class="ib" id="quitBtn" aria-label="Retour aux réglages">← Réglages</button>
+    <span class="tour" id="tour"></span>
+    <button class="ib" id="scoresBtn">Scores</button>
+  </div>
+  <div class="thermo" id="thermo"></div>
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="inner">
+        <div class="face front" id="frontFace">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="4" width="16" height="40" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="48" r="12" fill="#fff"/></svg>
+          <div id="front"></div>
+        </div>
+        <div class="face back" id="back"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <p class="note">Chacun peut dire stop à tout moment. Un refus, ça se respecte.</p>
+</section>
+
+</div>
+
+<div class="ov" id="gateOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gateT">
+    <h3 id="gateT">Réservé aux adultes</h3>
+    <p>Les niveaux Hot, Hard et Extrême contiennent des gages coquins. Tout le monde autour de la table a 18 ans ou plus et a envie de jouer à ce niveau ?</p>
+    <button class="btn act" id="gateYes">Oui, on a tous 18 ans ou plus</button>
+    <button class="btn ghost" id="gateNo">Non, on reste en Fun et Soft</button>
+  </div>
+</div>
+
+<div class="ov" id="scoresOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="scT">
+    <h3 id="scT">Scores</h3>
+    <p>Action réussie : 2 points par niveau. Vérité : 1 point par niveau.</p>
+    <ul class="sc" id="scoreList"></ul>
+    <button class="btn ghost" data-close>Fermer</button>
+  </div>
+</div>
+
+<div class="ov" id="customOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cuT">
+    <h3 id="cuT">Mes cartes</h3>
+    <p>Écris vos propres gages, ils entrent dans le tirage. {J} remplace le joueur, {A} un partenaire, {B} un autre joueur.</p>
+    <label for="cu-tx">Texte de la carte</label>
+    <textarea id="cu-tx" rows="3" maxlength="220" placeholder="Fais deviner une chanson à {B} en la fredonnant"></textarea>
+    <div class="row3">
+      <label>Type<select id="cu-ty"><option value="a">Action</option><option value="v">Vérité</option></select></label>
+      <label>Niveau<select id="cu-lv"><option value="1">Fun</option><option value="2">Soft</option><option value="3">Hot</option><option value="4">Hard</option><option value="5">Extrême</option></select></label>
+      <label>Mode<select id="cu-mo"><option value="all">Les deux</option><option value="amis">Amis</option><option value="couple">Couple</option></select></label>
+    </div>
+    <button class="btn act" id="cu-add">Ajouter la carte</button>
+    <ul class="cl" id="cu-list"></ul>
+    <button class="btn ghost" data-close>Fermer</button>
+  </div>
+</div>
+
+<div class="ov" id="wheelOv" hidden>
+  <div>
+    <div class="wheel"><div class="pin"></div><svg viewBox="0 0 300 300" aria-hidden="true"><g class="rot" id="wheelRot"></g></svg></div>
+    <p class="wtxt" id="wheelTxt">La roue tourne…</p>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* Cartes : ensemble (g = amis, c = couple), niveau 1-5, type (v = vérité, a = action).
+   Marques : #k bisou, #v vêtements, #c contact, #s carte secrète, #t30 chrono en secondes. */
+const RAW = `
+g1v Quelle est la chose la plus gênante que tu aies faite devant un prof ?
+g1v Quel est ton plus gros mensonge à tes parents ?
+g1v Tu as déjà fait semblant d'être malade pour éviter quelqu'un ? Raconte.
+g1v Quel est le surnom le plus nul qu'on t'ait donné ?
+g1v Qui ici a les pires goûts musicaux, selon toi ?
+g1v Quelle est ta recherche Google la plus bizarre de ce mois-ci ?
+g1v Quelle célébrité tu prendrais comme coloc ?
+g1v Ton pire râteau, version courte.
+g1v Tu as déjà stalké quelqu'un sur Insta jusqu'à ses photos de 2019 ? Qui ?
+g1v Quel talent caché personne ici ne te connaît ?
+g1v La dernière fois que tu as pleuré devant un film, c'était lequel ?
+g1v Si tu devais échanger ta vie avec quelqu'un ici pendant une semaine, ce serait qui ?
+g1v Quel plat tu rates à chaque fois ?
+g1v Quelle est la pire fringue que tu gardes encore ?
+g1v Avec qui ici tu partirais sur une île déserte, et qui tu laisserais sur le quai ?
+g1v Quel est ton plaisir coupable sur Netflix ?
+g1v Quelle est la pire excuse que tu aies donnée pour un retard ?
+g1v Qu'est-ce que tu ne raconterais jamais à ta mère ?
+g1v Quel est le dernier message que tu as effacé juste avant de l'envoyer ?
+g1v Ton pire souvenir de soirée ?
+g1v Qui ici te ressemble le plus, et ça te fait plaisir ou pas ?
+g1v Quelle est l'appli que tu as le plus honte d'avoir sur ton téléphone ?
+g1a Imite quelqu'un ici jusqu'à ce que le groupe devine qui.
+g1a #t30 Parle avec l'accent de ton choix pendant 30 secondes.
+g1a #t20 Fais ta meilleure danse de mariage pendant 20 secondes.
+g1a Montre la dernière photo de ta galerie au groupe.
+g1a Chante le refrain d'une chanson choisie par {B}.
+g1a #t30 Tiens la planche pendant 30 secondes.
+g1a Fais un compliment sincère à chaque joueur.
+g1a Raconte une blague. Si personne ne rit, tu rejoues tout de suite.
+g1a Mange une cuillère d'un mélange préparé par le groupe.
+g1a #t60 Pendant une minute, réponds à tout par une question.
+g1a Fais 10 pompes ou 15 squats, au choix du groupe.
+g1a Laisse {B} te coiffer comme bon lui semble.
+g1a Fais une déclaration d'amour dramatique à un objet de la pièce.
+g1a Envoie « tu me manques » au troisième contact de ta liste.
+g1a Imite ton prof le plus marquant.
+g1a #v Échange un vêtement avec {B} jusqu'à ton prochain tour.
+g1a #t30 Garde un glaçon dans la bouche pendant 30 secondes.
+g1a Traverse la pièce comme un mannequin sur un podium.
+g1a Lis à voix haute le dernier message que tu as envoyé.
+g1a Laisse le groupe choisir ta photo de profil pour 24 heures.
+g1a Fais deviner un film à {B} en le mimant, sans un mot.
+g1a #s Fais une imitation secrète : le groupe doit deviner de qui il s'agit. Choisis quelqu'un de connu de tous.
+g2v Qui ici te paraît le plus séduisant ?
+g2v Ton premier bisou : où, avec qui, et c'était comment ?
+g2v Tu as déjà eu un faible pour l'ex d'un ami ?
+g2v Quelle partie de ton corps tu préfères ?
+g2v Décris ton type en trois mots.
+g2v Quel est le compliment qui t'a fait le plus craquer ?
+g2v Tu as déjà matché sur une appli et regretté aussitôt ?
+g2v Qui ici embrasse le mieux, à ton avis ?
+g2v Raconte ton date le plus raté.
+g2v Tu as déjà eu un crush sur quelqu'un dans cette pièce ?
+g2v Qu'est-ce qui te fait craquer chez quelqu'un au premier regard ?
+g2v Tu dors en quoi ?
+g2v Ta plus longue période sans un bisou ?
+g2v Tu as déjà envoyé un message de drague à la mauvaise personne ?
+g2v Quelle est la chose la plus romantique qu'on ait faite pour toi ?
+g2v Avec quelle célébrité tu passerais une nuit (pour discuter… ou pas) ?
+g2v Tu préfères séduire ou être séduit ?
+g2v Le pire moment où tu as eu le béguin pour quelqu'un ?
+g2v Si tu devais sortir avec quelqu'un ici, qui et pourquoi ?
+g2v Ton dernier rêve un peu chaud, il parlait de qui ?
+g2v Tu as déjà embrassé deux personnes dans la même soirée ?
+g2v Quel est ton meilleur argument de drague ?
+g2a #c Fais un câlin de 10 secondes à {A}.
+g2a #k Fais un bisou sur la joue à {A}.
+g2a #c#t30 Masse les épaules de {A} pendant 30 secondes.
+g2a Fais ton regard le plus séducteur à {B} pendant 10 secondes, sans rire.
+g2a #c Murmure un compliment à l'oreille de {A}.
+g2a #c Tiens la main de {A} jusqu'à ton prochain tour.
+g2a #c#t30 Danse un slow avec {A} pendant 30 secondes.
+g2a Lis à voix haute ta dernière conversation avec un crush.
+g2a Dis à {A} ce qui te plaît chez cette personne, en la regardant dans les yeux.
+g2a #c Assieds-toi sur les genoux de {A} jusqu'à ton prochain tour.
+g2a Fais une déclaration enflammée à {A}, à genoux.
+g2a #v Enlève tes chaussettes ou un accessoire, avec le plus de charme possible.
+g2a Laisse {B} lire tes cinq dernières recherches.
+g2a Fais un clin d'œil à {A} chaque fois que cette personne parle, jusqu'à ton prochain tour.
+g2a #c#t20 Passe tes doigts dans les cheveux de {A} pendant 20 secondes.
+g2a Explique à tout le monde pourquoi {A} a du charme.
+g2a #k Fais un baisemain à {A}, version grand siècle.
+g2a Montre comment tu dragues en boîte, sur {B}.
+g2a #c Bataille de pouces avec {A} : le perdant reçoit un gage du gagnant.
+g2a Envoie un vocal « je pense à toi » à la personne de ton choix.
+g2a #c Laisse {A} te dessiner quelque chose dans le dos avec un doigt : devine ce que c'est.
+g2a #s Choisis en secret quelqu'un ici qui te plaît et décris-le sans le nommer. Le groupe devine.
+g3v Quel est ton fantasme le plus avouable ?
+g3v Où as-tu embrassé quelqu'un dans l'endroit le plus insolite ?
+g3v Qu'est-ce qui t'excite le plus chez quelqu'un ?
+g3v Qui ici aurait le plus de chances avec toi ce soir ?
+g3v Tu as déjà envoyé une photo osée ? Comment ça s'est fini ?
+g3v Plutôt lumière allumée ou éteinte ?
+g3v Quelle est ta zone sensible préférée ?
+g3v Combien de personnes as-tu embrassées cette année ?
+g3v Le pire endroit où tu as eu envie de quelqu'un ?
+g3v Tu as déjà fantasmé sur quelqu'un présent ce soir ?
+g3v La chose la plus coquine que tu aies faite en public ?
+g3v Dans quelle tenue tu te sens le plus sexy ?
+g3v Tu préfères les préliminaires longs ou aller droit au but ?
+g3v Tu t'es déjà fait surprendre dans un moment intime ?
+g3v Qui ici a la plus belle bouche ?
+g3v Quelle chanson te met tout de suite dans l'ambiance ?
+g3v Raconte un rendez-vous qui a fini bien plus chaud que prévu.
+g3v Qu'est-ce que tu n'as jamais osé demander à quelqu'un au lit ?
+g3v Avec qui ici tu échangerais un baiser, là, maintenant ?
+g3v Que regardes-tu en premier chez quelqu'un qui te plaît ?
+g3v Ton plus beau souvenir de flirt de vacances ?
+g3v Quelle phrase te fait fondre quand on te la murmure ?
+g3a #k Embrasse {A} dans le cou.
+g3a #c#t60 Masse le dos de {A} pendant une minute.
+g3a #v Enlève un vêtement de ton choix.
+g3a #c#t30 Danse collé-serré avec {A} pendant 30 secondes.
+g3a #c Mordille doucement l'oreille de {A}.
+g3a #k Fais un bisou à {A} à l'endroit de son choix, sur le visage ou le cou.
+g3a #c Assieds-toi à califourchon sur {A} jusqu'à ton prochain tour.
+g3a #c Fais glisser un glaçon le long du bras de {A}.
+g3a #c Laisse {A} t'enlever une chaussure et une chaussette, avec les dents si la personne ose.
+g3a #c#t30 Fais une danse sensuelle pour {A} pendant 30 secondes.
+g3a #k Embrasse {A} sur la joue, très lentement.
+g3a Écris un message coquin à {A} et lis-le à voix haute.
+g3a #c Les yeux bandés, laisse le groupe envoyer quelqu'un te faire un bisou sur la joue. Devine qui.
+g3a #c Allonge-toi la tête sur les genoux de {A} jusqu'à ton prochain tour.
+g3a #s Mime ton fantasme sans un mot. Le groupe doit deviner.
+g3a #c#t20 Regarde {A} dans les yeux à dix centimètres pendant 20 secondes, sans rire.
+g3a #k Fais un bisou esquimau puis un bisou papillon à {A}.
+g3a #c Dessine un cœur du bout du doigt dans le dos de {A}, sous son haut.
+g3a Montre au groupe la photo la plus sexy de ta galerie que tu acceptes de montrer.
+g3a #c Prends {A} dans tes bras et chuchote-lui un secret coquin.
+g3a #s#c Murmure à {A} ce que tu aimerais lui faire. Le groupe devine si c'était sage ou pas.
+g3a #c Fais un massage des mains à {A}, en le regardant dans les yeux.
+g4v Quel est ton fantasme le plus inavouable ?
+g4v Ta position préférée ?
+g4v Tu as déjà fait l'amour dans un lieu public ?
+g4v Tu as déjà été attiré par quelqu'un du même sexe que toi ?
+g4v La chose la plus folle que tu aies faite au lit ?
+g4v Tu as déjà simulé ? Raconte.
+g4v Tu as déjà vécu un plan à trois, ou tu y as déjà pensé ?
+g4v Si tu devais passer la nuit avec quelqu'un ici, ce serait qui ?
+g4v Tu as un jouet préféré ? Lequel ?
+g4v Tu préfères dominer ou être dominé ?
+g4v Combien de partenaires au total ?
+g4v Quel est ton plus gros regret au lit ?
+g4v Tu as déjà envoyé une vidéo coquine ?
+g4v Quel endroit inattendu de ton corps te fait de l'effet ?
+g4v Tu as déjà oublié le prénom de quelqu'un avec qui tu as passé la nuit ?
+g4v Le compliment au lit qui t'a le plus marqué ?
+g4v Tu as déjà eu un sex friend ? Comment ça s'est terminé ?
+g4v Qui ici serait le meilleur amant, selon toi ?
+g4v Qu'est-ce que tu aimerais essayer sans jamais avoir osé ?
+g4v Ta pire expérience au lit ?
+g4v Ton record de nombre de fois dans une même journée ?
+g4v Le moment le plus gênant pendant une nuit à deux ?
+g4a #v Retire ton haut jusqu'à ton prochain tour.
+g4a #k Embrasse {A} sur la bouche.
+g4a #c#t60 Fais un lap dance à {A} pendant une minute.
+g4a #k#t10 Embrasse {A} pendant 10 secondes.
+g4a #c#t20 Laisse {A} poser ses mains où cette personne veut, par-dessus tes vêtements, pendant 20 secondes.
+g4a #v Enlève deux vêtements.
+g4a #k#c Fais un bisou sur le ventre de {A}.
+g4a #c Prends un glaçon dans ta bouche et fais-le glisser dans le cou de {A}.
+g4a #k Embrasse {A} où cette personne le choisit, au-dessus de la ceinture.
+g4a #s#c Murmure à {A} ce que tu lui ferais si vous étiez seuls. Le groupe juge sa réaction.
+g4a #v#c Échange ton haut avec {A}.
+g4a #c Les yeux bandés, reconnais {A} parmi deux joueurs en touchant seulement leur cou.
+g4a #c#v Laisse {A} t'enlever un vêtement avec les dents.
+g4a Montre ta dernière conversation coquine, nom caché.
+g4a #c#t30 Mimez une position avec {A}, habillés, pendant 30 secondes.
+g4a #k Embrasse le cou de {A} en remontant jusqu'à l'oreille.
+g4a #c Assieds-toi face à {A}, sur ses genoux, jusqu'à ton prochain tour.
+g4a #v Joue en sous-vêtements pendant un tour complet.
+g4a #c#t60 Masse le cou et les épaules de {A} une minute, le plus sensuellement possible.
+g4a #s Écris ta position préférée sur un papier. {A} a trois essais pour la deviner.
+g4a #k#c Pose une ligne de bisous sur le bras de {A}, de la main jusqu'à l'épaule.
+g4a Envoie « tu me manques » à ton ex et montre la réponse au groupe.
+g5v Raconte ta nuit la plus chaude, sans nommer personne.
+g5v Ton fantasme absolu : avec qui ici ?
+g5v Le truc le plus osé que tu aies fait au lit ?
+g5v Ta plus grosse folie à deux ?
+g5v Tu as déjà été avec deux personnes en même temps ?
+g5v Combien de temps a duré ta plus longue nuit ?
+g5v Une chose qu'on t'a faite au lit et que tu veux revivre ?
+g5v Tu es déjà allé dans un club libertin, ou ça te tente ?
+g5v Ton endroit préféré pour faire l'amour, hors du lit ?
+g5v Qu'est-ce que tu fais quand tu es seul et que l'envie te prend ?
+g5v Avec qui ici tu passerais la nuit si personne ne le savait jamais ?
+g5v Quel est ton fantasme que presque personne ne connaît ?
+g5v La phrase coquine qui te fait le plus d'effet ?
+g5v Note ton dernier partenaire sur 10 et explique la note.
+g5v Ta plus grosse honte au lit ?
+g5v Tu as déjà passé la nuit avec quelqu'un présent ce soir ?
+g5v Menottes, bandeau ou rien de tout ça ?
+g5v Si tu devais choisir deux personnes ici pour une nuit à trois ?
+g5v Ce que tu as fait de plus fou pour séduire quelqu'un ?
+g5v L'endroit le plus risqué où tu l'as fait ?
+g5v Qu'est-ce qui te ferait dire oui tout de suite, ce soir ?
+g5v Raconte le moment où tu as eu le plus envie de quelqu'un sans pouvoir rien faire.
+g5a #v Retire trois vêtements, sous-vêtements exceptés.
+g5a #k#t30 Embrasse {A} passionnément pendant 30 secondes.
+g5a #v Joue le reste de la partie en sous-vêtements.
+g5a #c#v#t60 Fais un strip-tease d'une minute pour {A}. Tu t'arrêtes où tu veux.
+g5a #k#c Embrasse {A} du cou jusqu'au nombril.
+g5a #c Allonge-toi : {A} fait le tour de ton corps avec un glaçon.
+g5a #k#c Les yeux bandés, {A} t'embrasse à trois endroits. Devine lesquels.
+g5a #k Embrasse sur la bouche les deux joueurs de ton choix, s'ils sont d'accord.
+g5a #c#t60 Allonge-toi sur {A} et restez comme ça une minute.
+g5a #s#k Murmure ton fantasme à {A}. Si la personne rougit, vous vous embrassez.
+g5a #c#v Laisse {A} t'enlever le vêtement de son choix.
+g5a #c#t45 Danse sur {A} comme dans un club privé pendant 45 secondes.
+g5a #c Bois un shot (ou un jus) posé dans le creux du cou de {A}.
+g5a #k#c Embrasse {A} sur le ventre, puis remonte jusqu'à la bouche.
+g5a #c#t30 Laisse {A} te masser où cette personne veut, par-dessus les sous-vêtements, pendant 30 secondes.
+g5a #v Retire ton bas et garde-le à la main jusqu'à ton prochain tour.
+g5a #c#t20 Mimez votre position préférée avec {A}, collés, pendant 20 secondes.
+g5a #k#c Effleure les lèvres de {A} du bout des doigts, puis embrasse cette personne.
+g5a #k#c Prends un glaçon dans ta bouche, puis embrasse le cou de {A}.
+g5a Montre ta photo la plus osée, si tu en as une et que tu acceptes.
+g5a #c#v#t120 Sortez de la pièce, {A} et toi, deux minutes. Revenez avec un vêtement échangé.
+g5a #c#t60 Installe {A} sur une chaise et fais-lui ta danse la plus chaude.
+c1v Qu'est-ce qui t'a plu chez moi la toute première fois ?
+c1v Quel est ton souvenir préféré de nous deux ?
+c1v Quelle petite habitude chez moi te fait craquer en secret ?
+c1v Quelle habitude chez moi t'agace le plus ?
+c1v Franchement, tu as pensé quoi de notre premier rendez-vous ?
+c1v Si on partait demain, on irait où ?
+c1v Quel surnom tu me donnes dans ta tête ?
+c1v Quelle chanson te fait penser à nous ?
+c1v À quel moment tu as su que je te plaisais vraiment ?
+c1v Qu'est-ce que tu n'as jamais osé me dire ?
+c1a Imite-moi quand je suis de mauvaise humeur.
+c1a Fais-moi un compliment pour chaque lettre de mon prénom.
+c1a #t30 Regarde-moi dans les yeux 30 secondes sans rire.
+c1a Raconte notre rencontre comme une bande-annonce de film d'action.
+c1a #t60 Dessine mon portrait en une minute.
+c1a Chante-moi une chanson d'amour en changeant les paroles pour moi.
+c1a #c#t20 Fais-moi un câlin de 20 secondes.
+c1a Organise notre prochain rendez-vous surprise, et donne-moi un seul indice.
+c1a #c Fais-moi un massage des mains.
+c1a Écris-moi un mot doux et cache-le sur moi.
+c2v Qu'est-ce que tu préfères dans nos bisous ?
+c2v Dans quelle tenue tu me trouves le plus sexy ?
+c2v Où aimerais-tu qu'on s'embrasse la prochaine fois ?
+c2v Quand as-tu eu le plus envie de moi en public ?
+c2v Qu'est-ce que je fais qui te fait de l'effet sans que je le sache ?
+c2v Quelle partie de mon corps tu préfères ?
+c2v Tu as déjà pensé à moi de façon pas très sage au travail ?
+c2v Quel est notre bisou le plus mémorable ?
+c2v Qu'est-ce que tu aimerais que je fasse plus souvent ?
+c2v Quelle odeur de moi tu préfères ?
+c2a #k Embrasse-moi dans le cou.
+c2a #c#t60 Masse-moi les épaules pendant une minute.
+c2a #k Fais-moi un bisou où tu veux sur le visage.
+c2a #c#t60 Danse un slow avec moi.
+c2a Murmure-moi trois choses que tu aimes chez moi.
+c2a #k Embrasse-moi comme dans un vieux film.
+c2a #c#t30 Caresse-moi les cheveux pendant 30 secondes.
+c2a Envoie-moi un SMS coquin, même si je suis à côté.
+c2a #c#t30 Prends-moi dans tes bras par-derrière et ne bouge plus pendant 30 secondes.
+c2a #v Enlève un accessoire ou une chaussette avec le plus de charme possible.
+c3v Quel fantasme avec moi tu n'as jamais avoué ?
+c3v Quel est le moment le plus chaud qu'on ait vécu ?
+c3v Qu'est-ce que tu aimerais que je porte ce soir ?
+c3v Où aimerais-tu qu'on fasse l'amour un jour ?
+c3v Qu'est-ce que je fais au lit qui te fait le plus d'effet ?
+c3v Tu préfères quand je prends les devants ou quand je me laisse faire ?
+c3v Qu'est-ce que tu voudrais essayer avec moi ?
+c3v À quel moment de la journée tu as le plus envie de moi ?
+c3v Quelle est la zone la plus sensible de ton corps, que je dois connaître ?
+c3v Quel mot aimerais-tu m'entendre dire au lit ?
+c3a #v Enlève un vêtement de ton choix.
+c3a #c#t60 Masse-moi le dos sous mon haut pendant une minute.
+c3a #k Embrasse-moi de l'oreille jusqu'à l'épaule.
+c3a #c Fais glisser un glaçon sur ma nuque.
+c3a #c#t60 Fais-moi une danse sensuelle d'une minute.
+c3a #k#c Bande-moi les yeux et embrasse-moi où tu veux.
+c3a #k Mordille doucement ma lèvre.
+c3a #v#c Retire-moi un vêtement, très lentement.
+c3a #s Murmure-moi ce que tu vas me faire ce soir.
+c3a #c Assieds-toi sur moi, face à moi, jusqu'à ton prochain tour.
+c4v Raconte ton fantasme le plus fou avec moi, en détail.
+c4v Ta position préférée avec moi ?
+c4v Qu'est-ce que tu aimerais que je te fasse ce soir ?
+c4v Ça te tenterait qu'on essaie un jouet ? Lequel ?
+c4v Quel est le meilleur endroit où on l'a fait ?
+c4v Un endroit un peu risqué où tu aimerais qu'on le fasse ?
+c4v Tu aimes quand je suis dominant, ou l'inverse ?
+c4v Qu'as-tu pensé de notre toute première nuit ensemble ?
+c4v Une chose que je fais au lit et que tu adores ?
+c4v Quel scénario de jeu de rôle te tente ?
+c4a #v Retire ton haut pour le reste de la partie.
+c4a #c#t60 Fais-moi un lap dance d'une minute.
+c4a #k#t30 Embrasse-moi passionnément pendant 30 secondes.
+c4a #k#c Bande-moi les yeux et embrasse trois endroits : je dois deviner lesquels.
+c4a #v#c Enlève-moi deux vêtements.
+c4a #c Fais glisser un glaçon de ma bouche jusqu'à mon nombril.
+c4a #c#t60 Masse-moi l'intérieur des cuisses pendant une minute, par-dessus les sous-vêtements.
+c4a #s Écris sur un papier ce que tu veux me faire. Je le lirai à la fin de la partie.
+c4a #c#t20 Mime ta position préférée avec moi pendant 20 secondes.
+c4a #c Attache-moi les poignets avec un foulard jusqu'à ton prochain tour.
+c5v Qu'est-ce que tu veux absolument qu'on fasse ce soir ?
+c5v Raconte notre meilleure nuit comme si tu la revivais.
+c5v Qu'est-ce que tu n'as jamais osé me demander ?
+c5v Une limite que tu serais prêt à franchir avec moi ?
+c5v Ça te tenterait qu'on se filme un jour ?
+c5v Menottes ou bandeau ?
+c5v Tu te vois plutôt dominer ou te soumettre, et comment ?
+c5v À quel moment exact as-tu eu le plus envie de moi ?
+c5v Décris ce que tu vas me faire dans une heure.
+c5v Qu'est-ce que tu préfères que je te fasse, sans détour ?
+c5a #v Joue le reste de la partie en sous-vêtements.
+c5a #v#t60 Fais-moi un strip-tease d'une minute. Tu t'arrêtes où tu veux.
+c5a #k#t60 Pendant une minute, embrasse-moi partout où je te le demande.
+c5a #c Allonge-moi et fais le tour de mon corps avec un glaçon.
+c5a #c#t120 Bande-moi les yeux : tu as deux minutes pour me faire craquer, sans retirer de vêtement.
+c5a #v#c Retire-moi tout, sauf les sous-vêtements.
+c5a #c#v#t60 Danse collé contre moi, torses nus.
+c5a #s#k Choisis en secret un endroit de mon corps. J'ai trois essais pour le trouver, chaque erreur vaut un bisou.
+c5a #c#k Dépose un peu de chantilly ou de chocolat sur mon cou et viens la chercher.
+c5a #c Tu décides : la suite se passe dans la chambre, et la partie s'arrête là si tu veux.
+`;
+/* Cartes de groupe : v = vote « Qui est le plus susceptible… », n = « Je n'ai jamais… » */
+const RAW2 = `
+v1 d'oublier l'anniversaire de son meilleur ami ?
+v1 de finir la soirée en pleurant devant une série ?
+v1 de devenir célèbre pour une raison idiote ?
+v1 d'avoir un compte Insta caché ?
+n1 menti sur mon âge.
+n1 fait semblant de ne pas voir quelqu'un dans la rue.
+n1 envoyé un message à la mauvaise personne.
+v2 de draguer le serveur ce soir ?
+v2 d'écrire à son ex avant la fin de la nuit ?
+v2 de tomber amoureux en vacances ?
+v2 d'avoir le plus d'ex ?
+n2 embrassé quelqu'un dont je ne connaissais pas le prénom.
+n2 eu un crush sur un prof.
+n2 dragué sur une appli pendant un rendez-vous.
+v3 d'embrasser quelqu'un ici avant la fin de la soirée ?
+v3 d'avoir déjà envoyé une photo coquine ?
+v3 d'avoir un sex friend en ce moment ?
+v3 d'avoir déjà fait l'amour en public ?
+n3 envoyé une photo osée.
+n3 embrassé quelqu'un de cette pièce.
+n3 fait un câlin un peu trop long à un ami.
+v4 d'avoir déjà vécu une nuit à trois ?
+v4 d'avoir eu le plus de partenaires ?
+v4 d'être le meilleur amant du groupe ?
+v4 de cacher un jouet dans sa table de nuit ?
+n4 fait l'amour dans une voiture.
+n4 simulé.
+n4 couché le premier soir.
+v5 de finir la soirée en sous-vêtements ?
+v5 d'avoir déjà passé la nuit avec quelqu'un ici ?
+v5 d'aller un jour dans un club libertin ?
+v5 d'accepter n'importe quel gage ce soir ?
+n5 fait l'amour dans un lieu public.
+n5 vécu une nuit à trois.
+n5 été surpris en pleine action.
+`;
+const LV=[null,
+ {n:'Fun',c:'#ffc93c',d:'#f08a12',i:'#2a0a12'},
+ {n:'Soft',c:'#ffa04a',d:'#e5561c',i:'#2a0a12'},
+ {n:'Hot',c:'#ff5b2e',d:'#b8240f',i:'#fff5ec'},
+ {n:'Hard',c:'#e8194b',d:'#8f0a2e',i:'#fff5ec'},
+ {n:'Extrême',c:'#a80f3a',d:'#3d0414',i:'#fff5ec'}];
+const CARDS=[],GROUPS=[];
+RAW.trim().split('\n').forEach((l,i)=>{const m=l.trim().match(/^([gc])(\d)([va])\s+((?:#\w+)*)\s*(.+)$/);if(!m)return;const c={id:'b'+i,set:m[1],lv:+m[2],ty:m[3],tx:m[5]};(m[4].match(/#\w+/g)||[]).forEach(t=>{t=t.slice(1);if(t[0]==='t')c.t=+t.slice(1);else c[t]=1});CARDS.push(c)});
+RAW2.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([vn])(\d)\s+(.+)$/);if(m)GROUPS.push({k:m[1],lv:+m[2],tx:m[3]})});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let uid=Date.now();
+const mk=(name,g,likes)=>({id:'p'+(uid++),name,g,likes,lim:{k:0,v:0,c:0}});
+const DEF={mode:'amis',players:[mk('Léa','F','H'),mk('Hugo','H','F'),mk('Inès','F','T'),mk('Sami','H','F')],couple:[mk('Camille','F','H'),mk('Noah','H','F')],lvMin:1,lvMax:3,auto:true,step:2,drink:false,wheel:true,jokers:2,sound:true};
+let S=Object.assign({},DEF,store.get('fievre.setup.v1',{}));
+let CUSTOM=store.get('fievre.custom.v1',[]);
+let G=null,view='setup';
+const save=()=>store.set('fievre.setup.v1',S);
+const plist=()=>S.mode==='couple'?S.couple:S.players;
+const cur=()=>plist()[G.idx];
+const byId=id=>plist().find(p=>p.id===id);
+const LIMS=[['k','Pas de bisous'],['v','Garde ses vêtements'],['c','Pas de contact']];
+const opt=(arr,v)=>arr.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const plural=(n,w)=>n+' '+w+(Math.abs(n)>1?'s':'');
+
+let ac;
+function beep(f,d){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f||660;g.gain.setValueAtTime(.16,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(d||.12));o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+(d||.12))}catch(e){}}
+function buzz(p){if(S.sound&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function ov(id,on){$('#'+id).hidden=!on}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&o.id!=='wheelOv'&&o.id!=='gateOv')o.hidden=true;if(e.target.closest('[data-close]'))o.hidden=true}));
+function show(v){view=v;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);window.scrollTo(0,0)}
+
+/* ---------- Réglages ---------- */
+function renderSetup(){
+  const P=plist(),amis=S.mode==='amis';
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  $('#players').innerHTML=P.map((p,i)=>`<div class="pl" data-i="${i}">
+    <div class="pl-top"><input id="pn-${p.id}" class="pn" value="${esc(p.name)}" maxlength="16" autocomplete="off" aria-label="Prénom du joueur ${i+1}" data-f="name">
+    ${amis&&P.length>2?`<button class="x" data-act="del" aria-label="Retirer ${esc(p.name)}">×</button>`:''}</div>
+    <div class="pl-row"><label for="pg-${p.id}">Je suis<select id="pg-${p.id}" data-f="g">${opt([['F','une femme'],['H','un homme'],['X','autre']],p.g)}</select></label>
+    <label for="pa-${p.id}">Attiré par<select id="pa-${p.id}" data-f="likes">${opt([['H','les hommes'],['F','les femmes'],['T','tout le monde']],p.likes)}</select></label></div>
+    <div class="chips">${LIMS.map(([k,l])=>`<button class="chip${p.lim[k]?' on':''}" data-act="lim" data-k="${k}" aria-pressed="${!!p.lim[k]}">${l}</button>`).join('')}</div></div>`).join('');
+  $('#addBtn').hidden=!amis||P.length>=12;
+  $('#lvbar').innerHTML=[1,2,3,4,5].map(l=>`<button class="lv${l>=S.lvMin&&l<=S.lvMax?' in':''}" style="--c:${LV[l].c}" data-act="max" data-l="${l}" aria-pressed="${l<=S.lvMax}">${LV[l].n}${l>=3?'<small>18+</small>':''}</button>`).join('');
+  $('#lvtxt').textContent=S.lvMin===S.lvMax?`Tout en ${LV[S.lvMin].n}`:`De ${LV[S.lvMin].n} à ${LV[S.lvMax].n}`;
+  $('#lvmin').innerHTML='Départ :'+[1,2,3,4,5].filter(l=>l<=S.lvMax).map(l=>`<button class="chip${l===S.lvMin?' on':''}" data-act="min" data-l="${l}" aria-pressed="${l===S.lvMin}">${LV[l].n}</button>`).join('');
+  $('#o-auto').checked=S.auto;$('#o-step').value=S.step;$('#o-step').closest('.row').hidden=!S.auto;
+  $('#o-drink').checked=S.drink;$('#o-wheel').checked=S.wheel;$('#o-sound').checked=S.sound;
+  $('#jokN').textContent=S.jokers;
+  $('#resumeBtn').hidden=!G;
+  $('#startBtn').textContent=G?'Nouvelle partie':'Lancer la partie';
+}
+$('#setup').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const pl=b.closest('.pl'),P=plist(),p=pl?P[+pl.dataset.i]:null;
+  switch(b.dataset.act){
+    case 'mode':S.mode=b.dataset.m;break;
+    case 'add':P.push(mk('Joueur '+(P.length+1),'F','T'));break;
+    case 'del':P.splice(+pl.dataset.i,1);break;
+    case 'lim':p.lim[b.dataset.k]=p.lim[b.dataset.k]?0:1;break;
+    case 'max':S.lvMax=+b.dataset.l;if(S.lvMin>S.lvMax)S.lvMin=S.lvMax;break;
+    case 'min':S.lvMin=+b.dataset.l;break;
+    case 'jok':S.jokers=Math.max(0,Math.min(5,S.jokers+(+b.dataset.d)));break;
+    case 'custom':openCustom();return;
+    case 'resume':show('game');renderThermo();return;
+    case 'start':launch();return;
+    default:return;
+  }
+  save();renderSetup();
+});
+$('#setup').addEventListener('input',e=>{if(e.target.dataset.f==='name'){plist()[+e.target.closest('.pl').dataset.i].name=e.target.value;save()}});
+$('#setup').addEventListener('change',e=>{
+  const el=e.target,f=el.dataset.f;
+  if(f==='g'||f==='likes')plist()[+el.closest('.pl').dataset.i][f]=el.value;
+  else if(el.dataset.o){S[el.dataset.o]=el.type==='checkbox'?el.checked:+el.value;renderSetup()}
+  else return;
+  save();
+});
+
+function launch(){
+  const P=plist();
+  P.forEach((p,i)=>{p.name=p.name.trim()||'Joueur '+(i+1)});save();
+  if(P.length<2){toast('Il faut au moins deux joueurs');return}
+  if(S.lvMax>=3){ov('gateOv',true);return}
+  begin(false);
+}
+$('#gateYes').onclick=()=>{ov('gateOv',false);begin(true)};
+$('#gateNo').onclick=()=>{ov('gateOv',false);S.lvMax=2;S.lvMin=Math.min(S.lvMin,2);save();renderSetup();begin(false)};
+
+/* ---------- Partie ---------- */
+const maxLv=()=>G.adult?5:2;
+function begin(adult){
+  G={adult,lv:S.lvMin,turn:0,count:0,round:0,idx:-1,lastGroup:0,used:[],score:{},jok:{},forced:null,rot:0,card:null,group:null};
+  plist().forEach(p=>{G.score[p.id]=0;G.jok[p.id]=S.jokers});
+  show('game');renderThermo();nextTurn();
+}
+function renderThermo(){
+  const L=LV[G.lv];$('#tour').textContent='Tour '+Math.max(1,G.round+1);
+  $('#thermo').innerHTML=`<span class="bulb" style="--c:${L.c}"></span><div class="tube" role="img" aria-label="Température : ${L.n}">${[1,2,3,4,5].map(l=>`<i class="${l<=G.lv?'on':''}" style="--c:${LV[l].c}"></i>`).join('')}</div>
+   <button class="tb" data-t="-1" aria-label="Baisser la température">−</button><b class="lvn">${L.n}</b><button class="tb" data-t="1" aria-label="Monter la température">+</button>`;
+}
+$('#thermo').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=G.lv+(+b.dataset.t);if(n<1)return;if(n>maxLv()){toast(G.adult?'Déjà au maximum':'Hot et au-delà : réservé aux adultes, à activer dans les réglages');return}beep(n>G.lv?880:440);G.lv=n;renderThermo()});
+$('#quitBtn').onclick=()=>{clearTimer();show('setup');renderSetup()};
+$('#scoresBtn').onclick=openScores;
+
+function nextTurn(){
+  clearTimer();G.card=null;G.group=null;
+  const P=plist(),n=P.length;
+  if(G.forced){const i=P.findIndex(p=>p.id===G.forced);G.forced=null;if(i>=0)return showPlayer(i,true)}
+  G.turn++;
+  if(S.mode==='amis'&&n>=3&&G.turn-G.lastGroup>=5&&Math.random()<.45){G.lastGroup=G.turn;return showGroup()}
+  G.count++;
+  if(G.count>1&&(G.count-1)%n===0){G.round++;renderThermo();if(S.auto&&G.round%S.step===0&&G.lv<Math.min(S.lvMax,maxLv())){G.lv++;renderThermo();toast(`La température monte : <b>${LV[G.lv].n}</b>`);beep(880,.3);buzz([40,60,40])}}
+  if(S.wheel&&S.mode==='amis'){let i;do{i=Math.floor(Math.random()*n)}while(n>1&&i===G.idx);spin(i,()=>showPlayer(i))}
+  else showPlayer((G.idx+1)%n);
+}
+function showPlayer(i,forced){
+  G.idx=i;const p=cur();
+  $('#card').classList.remove('flip');
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">${forced?'Élu par le groupe':'C’est à'}</p><h2 class="who">${esc(p.name)}</h2><p class="meta">${plural(G.score[p.id],'point')} · ${plural(G.jok[p.id],'joker')}</p></div>`;
+  $('#bar').innerHTML=forced?`<button class="btn act wide" data-g="a">Action obligatoire</button>`:`<button class="btn act" data-g="a">Action</button><button class="btn ver" data-g="v">Vérité</button><button class="btn rnd" data-g="r">Au hasard</button>`;
+}
+const okFor=(p,c)=>!(c.k&&p.lim.k)&&!(c.v&&p.lim.v)&&!(c.c&&p.lim.c);
+const likes=(a,b)=>a.likes==='T'||(b.g!=='X'&&a.likes===b.g);
+const intimate=c=>c.lv>=3&&(c.k||c.c);
+function pick(ty){
+  const J=cur(),P=plist(),others=P.filter(p=>p!==J),set=S.mode==='couple'?'c':'g';
+  const pool=CARDS.filter(c=>c.set===set&&c.lv===G.lv&&c.ty===ty).concat(CUSTOM.filter(c=>c.lv===G.lv&&c.ty===ty&&(c.mode==='all'||c.mode===S.mode)));
+  let list=pool.filter(c=>!G.used.includes(c.id));
+  if(!list.length){G.used=G.used.filter(id=>!pool.some(c=>c.id===id));list=pool.slice()}
+  for(const c of shuffle(list)){
+    if(!okFor(J,c))continue;
+    let A=null,B=null;
+    if(S.mode==='couple'){A=others[0];if(!okFor(A,c))continue}
+    else if(c.tx.includes('{A}')){const cand=others.filter(p=>okFor(p,c)&&(!intimate(c)||(likes(J,p)&&likes(p,J))));if(!cand.length)continue;A=rnd(cand)}
+    if(c.tx.includes('{B}')){const cand=others.filter(p=>p!==A);if(!cand.length)continue;B=rnd(cand)}
+    G.used.push(c.id);return{c,A,B};
+  }
+  return null;
+}
+function choose(ty){
+  if(ty==='r')ty=Math.random()<.5?'a':'v';
+  let r=pick(ty);
+  if(!r){const o=ty==='a'?'v':'a';r=pick(o);if(r){toast('Plus de carte compatible de ce type : on passe en '+(o==='a'?'Action':'Vérité'));ty=o}}
+  if(!r){toast('Aucune carte compatible avec vos limites à ce niveau. Changez la température.');return}
+  G.card={ty,lv:G.lv,id:r.c.id};
+  renderBack(r,ty);
+  $('#card').classList.add('flip');beep(520,.15);buzz(20);
+  const p=cur();
+  $('#bar').innerHTML=`<button class="btn act" data-r="done">C’est fait</button><button class="btn ver" data-r="joker"${G.jok[p.id]>0?'':' disabled'}>Joker (${G.jok[p.id]})</button><button class="btn rnd" data-r="no">Je refuse</button>`;
+}
+function renderBack({c,A,B},ty){
+  const L=LV[c.lv],J=cur(),b=$('#back'),nm=p=>`<b>${esc(p.name)}</b>`;
+  b.style.setProperty('--lc',L.c);b.style.setProperty('--ld',L.d);b.style.setProperty('--li',L.i);
+  const h=esc(c.tx).replace(/\{J\}/g,nm(J)).replace(/\{A\}/g,A?nm(A):'').replace(/\{B\}/g,B?nm(B):'').replace(/(^|\s)([dD])e <b>(?=[AEIOUYÉÈÊÂÎaeiouyéèh])/g,'$1$2’<b>').replace(/(^|\s)([lL])e <b>(?=[AEIOUYÉÈaeiouyéè])/g,'$1$2’<b>');
+  const sub=S.mode==='couple'?`<p class="sub">${esc(A.name)} lit la carte à ${esc(J.name)}</p>`:'';
+  b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>${ty==='a'?'Action':'Vérité'}${c.s?' secrète':''}</span></div>
+   <div class="bk-mid">${c.s?`<div class="secret" id="secret" tabindex="0"><p class="txt">${h}</p><div class="veil"><b>Carte secrète</b><span>Seul ${esc(J.name)} regarde : maintiens le doigt pour lire. Les autres devineront.</span></div></div>`:`<p class="txt">${h}</p>`}</div>
+   ${sub}${c.t?`<button class="timer" id="timer" data-t="${c.t}">Lancer le chrono · ${fmt(c.t)}</button>`:''}`;
+}
+let tm=null;
+function clearTimer(){if(tm){clearInterval(tm);tm=null}}
+$('#back').addEventListener('click',e=>{
+  const t=e.target.closest('#timer');
+  if(t&&!tm){let s=+t.dataset.t;t.classList.add('run');t.textContent=fmt(s);beep(700);
+    tm=setInterval(()=>{s--;t.textContent=s>0?fmt(s):'Terminé !';if(s<=3&&s>0)beep(600,.08);if(s<=0){clearTimer();beep(990,.5);buzz([200,80,200])}},1000);return}
+  const v=e.target.closest('[data-vote]');
+  if(v){G.group.votes[v.dataset.vote]=(G.group.votes[v.dataset.vote]||0)+1;v.querySelector('b').textContent=G.group.votes[v.dataset.vote];beep(560,.06);return}
+  const d=e.target.closest('[data-did]');
+  if(d){const id=d.dataset.did;G.group.did[id]=!G.group.did[id];d.classList.toggle('on',G.group.did[id]);d.setAttribute('aria-pressed',G.group.did[id]);return}
+});
+const reveal=on=>{const s=$('#secret');if(s)s.classList.toggle('show',on)};
+$('#back').addEventListener('pointerdown',e=>{if(e.target.closest('#secret'))reveal(true)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#back').addEventListener(ev,()=>reveal(false)));
+$('#back').addEventListener('keydown',e=>{if(e.target.id==='secret'&&(e.key===' '||e.key==='Enter')){e.preventDefault();reveal(true)}});
+$('#back').addEventListener('keyup',()=>reveal(false));
+
+$('#bar').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g)return choose(b.dataset.g);
+  const p=G.idx>=0?cur():null;
+  if(b.dataset.r==='done'){const pts=G.card.lv*(G.card.ty==='a'?2:1);G.score[p.id]+=pts;toast(`+${pts} pour ${esc(p.name)}`);beep(780,.15);return nextTurn()}
+  if(b.dataset.r==='joker'){if(G.jok[p.id]<1)return;G.jok[p.id]--;let m;if(S.drink)m=`${esc(p.name)} boit 1 gorgée`;else{G.score[p.id]-=1;m=`Joker : −1 pour ${esc(p.name)}`}toast(m+', nouvelle carte');return choose(G.card.ty)}
+  if(b.dataset.r==='no'){const lv=G.card.lv;let m;if(S.drink)m=`${esc(p.name)} boit ${lv+1} gorgées`;else{G.score[p.id]-=lv*2;m=`−${lv*2} pour ${esc(p.name)}. Le groupe lui choisit un petit gage`}toast(m);buzz(80);return nextTurn()}
+  if(b.dataset.x==='vres')return voteResult();
+  if(b.dataset.x==='nres')return neverResult();
+});
+
+/* ---------- Cartes de groupe ---------- */
+function showGroup(){
+  G.gused=G.gused||[];let pool=GROUPS.filter(g=>g.lv===G.lv&&!G.gused.includes(g.tx));if(!pool.length)pool=GROUPS.filter(g=>g.lv<=G.lv&&!G.gused.includes(g.tx));if(!pool.length){G.gused=[];pool=GROUPS.filter(g=>g.lv<=G.lv)}
+  const g=rnd(pool);G.gused.push(g.tx),P=plist(),L=LV[G.lv],b=$('#back');
+  G.group={k:g.k,votes:{},did:{}};G.idx=-1;
+  b.style.setProperty('--lc',L.c);b.style.setProperty('--ld',L.d);b.style.setProperty('--li',L.i);
+  const vote=g.k==='v';
+  b.innerHTML=`<div class="bk-top"><span class="badge">Tout le monde</span><span>${vote?'Vote':'Je n’ai jamais'}</span></div>
+   <div class="bk-mid"><p class="txt">${vote?'Qui est le plus susceptible '+esc(g.tx):'Je n’ai jamais '+esc(g.tx)}</p>
+   <p class="sub" style="margin-top:12px">${vote?'Chacun vote en touchant un prénom. L’élu fera une action obligatoire.':'Touchez le prénom de ceux qui l’ont déjà fait : '+(S.drink?'ils boivent une gorgée.':'ils perdent un point.')}</p>
+   <div class="votes">${P.map(p=>vote?`<button data-vote="${p.id}"><span>${esc(p.name)}</span><b>0</b></button>`:`<button data-did="${p.id}" aria-pressed="false"><span>${esc(p.name)}</span></button>`).join('')}</div></div>`;
+  $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Carte de groupe</p><h2 class="who">Tout le monde</h2></div>`;
+  $('#card').classList.add('flip');beep(440,.2);
+  $('#bar').innerHTML=vote?`<button class="btn act wide" data-x="vres">Voir le résultat</button>`:`<button class="btn act wide" data-x="nres">Valider</button>`;
+}
+function voteResult(){
+  const v=G.group.votes,ids=Object.keys(v);
+  if(!ids.length){toast('Votez d’abord');return}
+  const mx=Math.max(...ids.map(i=>v[i])),top=ids.filter(i=>v[i]===mx),w=byId(rnd(top));
+  G.forced=w.id;toast(`${esc(w.name)} est élu : action obligatoire !`);buzz([60,40,60]);nextTurn();
+}
+function neverResult(){
+  const ids=Object.keys(G.group.did).filter(i=>G.group.did[i]);
+  if(!S.drink)ids.forEach(i=>G.score[i]-=1);
+  toast(ids.length?ids.map(i=>esc(byId(i).name)).join(', ')+(S.drink?(ids.length>1?' boivent':' boit')+' une gorgée':' : −1'):'Que des anges ici…');
+  nextTurn();
+}
+
+/* ---------- Roue ---------- */
+function spin(i,done){
+  const P=plist(),n=P.length,seg=360/n,R=146,cx=150,cy=150;
+  const pt=a=>{a=a*Math.PI/180;return[(cx+R*Math.sin(a)).toFixed(2),(cy-R*Math.cos(a)).toFixed(2)]};
+  const g=$('#wheelRot');
+  g.innerHTML=P.map((p,k)=>{const a0=k*seg,a1=(k+1)*seg,[x0,y0]=pt(a0),[x1,y1]=pt(a1),mid=a0+seg/2,c=LV[(k%5)+1];
+    const nm=p.name.length>10?p.name.slice(0,9)+'…':p.name;
+    return `<path d="M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 ${seg>180?1:0} 1 ${x1} ${y1}Z" fill="${c.c}" stroke="#1a0710" stroke-width="3"/>
+     <text x="${cx}" y="${cy-R*.62}" transform="rotate(${mid} ${cx} ${cy})" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${n>8?13:16}" fill="${(k%5)<2?'#2a0a12':'#fff5ec'}">${esc(nm)}</text>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="22" fill="#1a0710" stroke="#fff3e6" stroke-width="3"/>`;
+  $('#wheelTxt').textContent='La roue tourne…';
+  ov('wheelOv',true);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const want=(360-((i+.5)*seg)%360)%360;
+  G.rot=G.rot-(G.rot%360)+360*5+want;
+  g.style.transform='';void g.getBoundingClientRect();
+  requestAnimationFrame(()=>{g.style.transform=`rotate(${G.rot}deg)`});
+  let ticks=0;const tk=setInterval(()=>{if(++ticks>14)return clearInterval(tk);beep(300+ticks*20,.04)},160);
+  setTimeout(()=>{clearInterval(tk);$('#wheelTxt').textContent=P[i].name+' !';beep(880,.25);buzz(60);
+    setTimeout(()=>{ov('wheelOv',false);done()},reduce?200:900)},reduce?250:2900);
+}
+
+/* ---------- Scores ---------- */
+function openScores(){
+  const P=[...plist()].sort((a,b)=>G.score[b.id]-G.score[a.id]),mx=Math.max(1,...P.map(p=>G.score[p.id]));
+  $('#scoreList').innerHTML=P.map(p=>`<li><span class="sn">${esc(p.name)}</span><span class="sb"><i style="width:${Math.max(0,G.score[p.id])/mx*100}%"></i></span><b class="sv">${G.score[p.id]}</b></li>`).join('');
+  ov('scoresOv',true);
+}
+
+/* ---------- Cartes perso ---------- */
+function renderCustom(){
+  $('#cu-list').innerHTML=CUSTOM.length?CUSTOM.map((c,i)=>`<li><span>${esc(c.tx)}<em>${c.ty==='a'?'Action':'Vérité'} · ${LV[c.lv].n} · ${c.mode==='all'?'les deux modes':c.mode==='amis'?'entre amis':'en couple'}</em></span><button class="x" data-del="${i}" aria-label="Supprimer la carte">×</button></li>`).join(''):'<li><span>Aucune carte perso pour l’instant.</span></li>';
+}
+function openCustom(){renderCustom();ov('customOv',true);$('#cu-tx').focus()}
+$('#cu-add').onclick=()=>{
+  const tx=$('#cu-tx').value.trim();if(!tx){$('#cu-tx').focus();return}
+  CUSTOM.unshift({id:'u'+Date.now(),tx,ty:$('#cu-ty').value,lv:+$('#cu-lv').value,mode:$('#cu-mo').value});
+  store.set('fievre.custom.v1',CUSTOM);$('#cu-tx').value='';renderCustom();toast('Carte ajoutée');
+};
+$('#cu-list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;CUSTOM.splice(+b.dataset.del,1);store.set('fievre.custom.v1',CUSTOM);renderCustom()});
+
+/* ---------- Installation sur le téléphone ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+const hideInstall=()=>{$('#installBox').hidden=true};
+if(!standalone&&!store.get('fievre.noinstall',false)){
+  if(ios){$('#installTxt').innerHTML='Dans Safari, touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>.';$('#installBox').hidden=false}
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').hidden=false;$('#installBox').hidden=false});
+}
+$('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')hideInstall()}catch(e){}deferred=null};
+$('#installX').onclick=()=>{store.set('fievre.noinstall',true);hideInstall()};
+window.addEventListener('appinstalled',hideInstall);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+
+/* ---------- Démarrage ---------- */
+function start(d){
+  if(d&&d.S){S=Object.assign({},DEF,d.S);G=d.G||null}
+  renderSetup();
+  if(d&&d.view==='game'&&G){show('game');renderThermo();if(G.idx>=0)showPlayer(G.idx);else nextTurn()}
+}
+window.claude?.hot?.snapshot?.(()=>({S,G,view}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

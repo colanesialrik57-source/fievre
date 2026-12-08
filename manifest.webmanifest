@@ -1,0 +1,18 @@
+{
+  "name": "Fièvre — Action ou vérité",
+  "short_name": "Fièvre",
+  "description": "Action ou vérité pour soirées entre amis ou en couple, de Fun à Extrême.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0710",
+  "theme_color": "#1a0710",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
