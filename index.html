@@ -388,10 +388,12 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
     <button class="btn ghost" data-act="leave" style="width:100%;margin-top:10px">Fermer la salle</button>
   </div>
 
-  <div class="seg" id="modeSeg">
+  <div class="seg seg3" id="modeSeg">
     <button data-act="mode" data-m="amis">Entre amis</button>
     <button data-act="mode" data-m="couple">En couple</button>
+    <button data-act="mode" data-m="distance">À distance</button>
   </div>
+  <p class="note" id="farTip" hidden>Couple à distance : lancez un appel vidéo, puis créez une salle pour jouer chacun sur son téléphone. Sur un seul téléphone, celui qui l’a lit les cartes à l’autre.</p>
 
   <div class="panel">
     <h3>Mode de jeu</h3>
@@ -548,7 +550,7 @@ select,textarea,.inp{background:var(--bg);border:1px solid var(--line);border-ra
     <div class="row3">
       <label>Type<select id="cu-ty"><option value="a">Action</option><option value="v">Vérité</option></select></label>
       <label>Niveau<select id="cu-lv"><option value="1">Fun</option><option value="2">Soft</option><option value="3">Hot</option><option value="4">Hard</option><option value="5">Extrême</option></select></label>
-      <label>Mode<select id="cu-mo"><option value="all">Les deux</option><option value="amis">Amis</option><option value="couple">Couple</option></select></label>
+      <label>Mode<select id="cu-mo"><option value="all">Tous</option><option value="amis">Amis</option><option value="couple">Couple</option><option value="distance">À distance</option></select></label>
     </div>
     <button class="btn act" id="cu-add">Ajouter la carte</button>
     <ul class="cl" id="cu-list"></ul>
@@ -1312,6 +1314,346 @@ c5a #k Embrasse-moi à l'endroit le plus sensible de mon corps, par-dessus les s
 c5a #c#k Fais fondre un glaçon sur mon ventre avec ta bouche.
 c5a #s Écris trois idées coquines sur des papiers. Je tire au sort celle qu'on fera ce soir.
 c5a #c#k Plaque-moi doucement contre le mur et embrasse-moi comme si tu en mourais d'envie.
+r1v Quel est le premier truc que tu fais quand tu raccroches avec moi ?
+r1v Tu relis nos anciens messages ? Lesquels ?
+r1v Quel est le message de moi qui t'a fait le plus rire ?
+r1v Qu'est-ce que tu manges quand je ne suis pas là pour voir ?
+r1v Quel est le pire moment pour que je t'appelle ?
+r1v Tu m'as déjà mis en silencieux ? Sois honnête.
+r1v Quelle est la première chose qu'on fera quand on se reverra ?
+r1v Quel objet chez toi te fait penser à moi ?
+r1v Tu as déjà fait semblant d'avoir du réseau pour raccourcir un appel ?
+r1v Quel est mon émoji le plus agaçant ?
+r1v Combien de fois par jour tu regardes si je suis en ligne ?
+r1v Qu'est-ce qui te manque le plus de moi, là, maintenant ?
+r1v Tu as déjà raconté nos conversations à tes amis ? Laquelle ?
+r1v Quel surnom tu me donnes dans ta tête quand je ne réponds pas ?
+r1v Quel est le décalage le plus dur pour toi : l'heure, la routine ou les week-ends ?
+r1v Tu dors avec un de mes vêtements ou un objet à moi ?
+r1v C'est quoi ton plus gros fou rire en appel vidéo avec moi ?
+r1v Quel est le dernier truc que tu as eu envie de me montrer en vrai ?
+r1v Si tu pouvais te téléporter une seule fois cette semaine, ce serait quand ?
+r1v Quelle photo de moi tu regardes le plus ?
+r1a Fais-moi visiter la pièce où tu es comme un agent immobilier.
+r1a #t30 Imite ma voix quand je décroche, pendant 30 secondes.
+r1a Montre-moi le dernier truc que tu as acheté et vends-le-moi.
+r1a Envoie-moi un vocal où tu chantes le refrain de notre chanson.
+r1a #t20 Fais une grimace et tiens-la 20 secondes sans rire.
+r1a Montre-moi le contenu de ton frigo et commente chaque truc.
+r1a Écris-moi un message uniquement en émojis : je dois deviner.
+r1a #t30 Fais-moi un défilé de mode avec ce qui traîne autour de toi.
+r1a Change ta photo de profil pour une photo choisie par moi jusqu'à demain.
+r1a Lis-moi ton dernier message envoyé à quelqu'un d'autre, avec le ton.
+r1a #t30 Fais-moi rire en 30 secondes. Si je ris pas, tu recommences.
+r1a Dessine-moi de mémoire et montre-le à la caméra.
+r1a Raconte notre premier appel comme un commentateur sportif.
+r1a Mets ton plus beau pull ou ta plus belle veste pour le reste de l'appel.
+r1a Montre-moi ton fond d'écran et explique-le.
+r1a Envoie-moi la photo la plus moche de toi que tu as dans ta galerie.
+r1a #t20 Fais-moi un clin d'œil séducteur pendant 20 secondes sans t'arrêter.
+r1a Programme un réveil qui sonnera demain avec un message pour moi.
+r1a Fais un bisou à la caméra, le plus ridicule possible.
+r1a Mime ce que tu ferais si je sonnais à ta porte maintenant.
+r2v Qu'est-ce que tu préfères : mes vocaux ou mes messages écrits ?
+r2v Quand est-ce que tu as eu le plus envie que je sois là ?
+r2v Qu'est-ce que tu imagines quand tu t'endors après notre appel ?
+r2v Quel est le message de moi que tu as relu le plus de fois ?
+r2v Quelle tenue tu voudrais que je porte à nos retrouvailles ?
+r2v Tu as déjà été jaloux à cause d'une story ? Raconte.
+r2v Quel moment de notre dernière visite tu revis le plus souvent ?
+r2v C'est quoi le plus romantique que je pourrais t'envoyer par la poste ?
+r2v Qu'est-ce qui te donne le plus envie de m'embrasser quand on s'appelle ?
+r2v Quelle partie de mon visage tu regardes le plus en vidéo ?
+r2v Si on se voyait ce soir, ce serait quoi le programme ?
+r2v Quelle est la chose la plus mignonne que je fais sans m'en rendre compte en appel ?
+r2v Tu t'es déjà fait beau ou belle juste pour un appel avec moi ?
+r2v Quel est ton souvenir le plus doux de nous deux dans un lit ?
+r2v Quelle chanson tu écoutes quand je te manque ?
+r2v Quand on raccroche, tu te sens comment, honnêtement ?
+r2v Qu'est-ce que tu as envie qu'on fasse en premier à nos retrouvailles ?
+r2v Quel compliment de moi tu voudrais entendre plus souvent ?
+r2v Si tu pouvais m'envoyer une sensation par l'écran, ce serait laquelle ?
+r2v Tu as déjà fait un rêve de moi cette semaine ? Raconte.
+r2a Envoie-moi un vocal de 20 secondes avec ta voix la plus douce.
+r2a #k Fais un bisou à l'écran, juste là où je te le montre.
+r2a #t60 Regarde-moi dans les yeux à travers la caméra pendant une minute, sans parler.
+r2a Écris-moi trois choses que tu feras quand on se reverra. Je garde le message.
+r2a Lis-moi un passage d'un livre ou d'une chanson comme si c'était un poème d'amour.
+r2a #t30 Danse un slow tout seul pendant 30 secondes, comme si j'étais là.
+r2a Montre-moi le vêtement que tu mettras à nos retrouvailles.
+r2a Décris-moi notre premier baiser avec le plus de détails possible.
+r2a Envoie-moi une photo de ce que tu vois, là, maintenant, avec une légende romantique.
+r2a #t30 Murmure-moi à l'oreille, près du micro, ce que tu aimes chez moi.
+r2a Mets mon prénom en fond d'écran jusqu'à demain.
+r2a Fais-moi une déclaration en trois phrases, en me regardant à la caméra.
+r2a Programme un message qui me sera envoyé demain matin. Surprise.
+r2a #v Mets le vêtement le plus confortable que tu as pour la fin de l'appel.
+r2a Choisis la prochaine série qu'on regardera ensemble à distance et vends-la-moi.
+r2a Montre-moi ta moue la plus craquante. Je note sur 10.
+r2a Raconte-moi ta journée comme si tu me racontais un rendez-vous parfait.
+r2a #t30 Caresse-toi les cheveux lentement en me regardant, 30 secondes.
+r2a Envoie-moi un selfie avec le regard que tu me fais quand tu as envie de moi.
+r2a Tiens le téléphone tout près et dis-moi bonne nuit comme si j'étais à côté.
+r3v Qu'est-ce que tu as envie de me faire, là, tout de suite ?
+r3v Tu as déjà pensé à moi d'une façon pas très sage pendant un appel ?
+r3v Quel message de moi t'a le plus chauffé ?
+r3v Quelle partie de mon corps te manque le plus ?
+r3v Tu préfères que je te parle doucement ou que je te dise des choses osées ?
+r3v Tu as déjà eu envie de moi au travail, ou en cours ?
+r3v Quel est ton souvenir le plus chaud de nous deux ?
+r3v Qu'est-ce que tu portes en ce moment, en dessous ?
+r3v Quel endroit de ton corps tu voudrais que j'embrasse en premier quand on se reverra ?
+r3v Qu'est-ce qui te fait le plus d'effet chez moi en vidéo ?
+r3v Tu as déjà relu nos messages coquins en cachette ?
+r3v Décris le dernier rêve chaud que tu as fait de moi.
+r3v Ce soir, si j'étais là, tu commencerais par quoi ?
+r3v Quel mot de moi te donne des frissons ?
+r3v Quelle tenue de moi te rend fou ou folle ?
+r3v Tu préfères les retrouvailles douces ou les retrouvailles qui démarrent sur la porte ?
+r3v Quel est le moment de la journée où tu as le plus envie de moi ?
+r3v Qu'est-ce que tu aimerais que je te dise au téléphone avant de dormir ?
+r3v Ça te plairait qu'on s'appelle en vidéo depuis le lit, ce soir ?
+r3v Qu'est-ce que tu n'as jamais osé m'écrire ?
+r3a #v Enlève un vêtement de ton choix devant la caméra.
+r3a #t30 Décris-moi lentement ce que tu ferais si j'étais assis à côté de toi.
+r3a Envoie-moi un vocal où tu me dis ce que tu aimes chez moi, en chuchotant.
+r3a #t30 Mords-toi la lèvre en me regardant pendant 30 secondes.
+r3a #v Montre-moi ton épaule, comme dans un film.
+r3a Écris-moi un message coquin que je lirai seulement après l'appel.
+r3a #t60 Fais-moi une danse lente d'une minute, rien que pour la caméra.
+r3a Choisis ma tenue pour notre prochain appel, et justifie.
+r3a #k Embrasse ton poignet comme si c'était le mien, en me regardant.
+r3a #t30 Passe ta main sur ta nuque en me disant ce que tu imagines.
+r3a Dis-moi en trois mots ce que tu ressens en me regardant là.
+r3a #v Mets ou enlève un accessoire pour être plus sexy, et prends la pose.
+r3a Décris notre prochaine nuit ensemble comme une recette de cuisine.
+r3a Lis mon dernier message avec la voix la plus sensuelle possible.
+r3a #t30 Approche la caméra de ta bouche et murmure-moi un secret.
+r3a Fais-moi un clin d'œil, puis dis-moi ce que tu as en tête.
+r3a #v Ouvre un bouton ou baisse une bretelle, à ton choix.
+r3a Envoie-moi une photo de ta main posée sur ton cœur, avec un message.
+r3a Dis-moi où tu voudrais que je pose mes mains en premier.
+r3a #t60 Pendant une minute, réponds à tout ce que je dis par un compliment.
+r4v Raconte-moi un fantasme que tu aimerais réaliser à nos retrouvailles.
+r4v Tu as déjà pensé à moi en étant seul ? Raconte, sans détails crus.
+r4v Qu'est-ce que tu aimerais qu'on essaie en appel vidéo ?
+r4v Quelle est la chose la plus osée que tu aies envie de m'écrire ?
+r4v Le moment de nos nuits qui te revient le plus en tête ?
+r4v Ta position préférée avec moi, celle qui te manque ?
+r4v Qu'est-ce qui t'excite le plus quand on est loin ?
+r4v Tu voudrais qu'on se donne un rendez-vous coquin en vidéo ? Quand ?
+r4v Qu'est-ce que tu ferais si tu pouvais me rejoindre dans dix minutes ?
+r4v Quel est le message le plus chaud que tu m'aies jamais envoyé ?
+r4v Quelle tenue tu aimerais me voir porter, juste pour toi, à la caméra ?
+r4v Si je te faisais une surprise à ta porte, comment je devrais être habillé ?
+r4v Qu'est-ce que tu as envie que je te fasse en premier, à nos retrouvailles ?
+r4v Tu préfères que je te décrive ce que je porte ou ce que je ferais ?
+r4v Quelle partie de mon corps tu aimerais voir là, maintenant ?
+r4v Une envie que tu gardes pour nos prochaines retrouvailles ?
+r4v Qu'est-ce qui te frustre le plus quand on se parle le soir ?
+r4v Le jeu coquin à distance que tu aimerais tester ?
+r4v Quel est le compliment le plus sexy qu'on puisse te faire ?
+r4v Ce soir, tu t'endors comment, en pensant à moi ?
+r4a #v Retire deux vêtements, devant la caméra.
+r4a #t60 Pendant une minute, décris-moi ce que tu me ferais si j'étais dans ton lit.
+r4a #v Fais-moi un strip-tease d'un vêtement, en musique. Tu t'arrêtes où tu veux.
+r4a Envoie-moi un vocal de 30 secondes avec ta voix la plus coquine.
+r4a #t60 Fais-moi une danse sensuelle d'une minute devant la caméra.
+r4a #v Garde seulement le haut, ou seulement le bas, jusqu'au prochain tour. À toi de voir.
+r4a Écris-moi le scénario de nos retrouvailles en cinq phrases.
+r4a #t30 Fais glisser tes doigts le long de ton cou en me regardant.
+r4a Choisis une chanson et dis-moi ce que tu me ferais dessus.
+r4a Donne-moi un ordre doux que je dois suivre pendant le prochain tour.
+r4a #t60 Pendant une minute, dis-moi tout ce qui te plaît chez moi physiquement.
+r4a #v Montre-moi tes sous-vêtements du jour, juste une seconde.
+r4a #t30 Mets-toi dans la pose la plus sexy que tu connais et tiens-la.
+r4a Lis à voix haute le message le plus chaud que tu m'aies envoyé.
+r4a #t30 Allonge-toi, pose le téléphone au-dessus de toi et regarde-moi sans rien dire.
+r4a Décris-moi le plus beau baiser que tu veux me donner, étape par étape.
+r4a Envoie-moi une photo de tes lèvres.
+r4a #v Enlève un vêtement à chaque compliment que je te fais, jusqu'à trois.
+r4a Promets-moi une chose coquine pour nos retrouvailles. Je la note.
+r4a #t60 Pendant une minute, tu ne réponds que par des soupirs.
+r5v Raconte-moi la nuit parfaite que tu imagines pour nos retrouvailles.
+r5v Qu'est-ce que tu n'as jamais osé me demander, même par message ?
+r5v Une limite que tu aimerais franchir avec moi, quand on se reverra ?
+r5v Ton fantasme le plus fou avec moi, sans censure mais sans détails crus ?
+r5v Qu'est-ce qui te fait craquer quand on s'appelle tard le soir ?
+r5v Si tu avais une nuit entière avec moi demain, on dormirait combien d'heures ?
+r5v Tu aimerais qu'on se fasse une soirée coquine en vidéo ? Raconte comment.
+r5v Quel est le plus gros risque que tu prendrais pour me rejoindre ce soir ?
+r5v Qu'est-ce que tu ferais si je te disais que je suis en bas de chez toi ?
+r5v Ton envie la plus forte, là, tout de suite ?
+r5v Le souvenir de nous deux qui te donne encore chaud ?
+r5v Quelle est la chose que tu veux absolument qu'on refasse ?
+r5v Qu'est-ce que tu aimerais que je porte pour notre prochaine nuit ?
+r5v Tu préfères qu'on se retrouve à l'hôtel ou chez l'un de nous, et pourquoi ?
+r5v Le message que tu m'enverrais si tu savais que je le lis seul au lit ?
+r5v Qu'est-ce que tu me demanderais si je disais oui à tout ce soir ?
+r5v Le jeu coquin à distance qui te tente le plus ?
+r5v Si on pouvait se retrouver une heure, là, maintenant, tu ferais quoi ?
+r5v Quelle est ta plus grande envie avec moi, que tu n'as jamais dite ?
+r5v Comment tu veux que notre prochain appel se termine ?
+r5a #v Joue le reste de la partie en sous-vêtements, devant la caméra.
+r5a #v#t60 Fais-moi un strip-tease d'une minute. Tu t'arrêtes où tu veux.
+r5a #t60 Pendant une minute, décris-moi la nuit que tu veux passer avec moi.
+r5a Envoie-moi un vocal que je n'ai le droit d'écouter que seul, au lit.
+r5a #v Choisis ce que je dois enlever, et je choisis ce que tu enlèves.
+r5a #t60 Fais-moi la danse la plus sensuelle que tu oses, devant la caméra.
+r5a Donne-moi trois ordres coquins pour nos retrouvailles. Je dois tous les accepter ou en refuser un.
+r5a #t60 Allonge-toi, ferme les yeux et laisse-moi te dire ce que je te ferais.
+r5a #v Garde seulement un vêtement, au choix, jusqu'à la fin de l'appel.
+r5a Écris-moi le message le plus chaud que tu oses, sans mot cru.
+r5a #t30 Regarde la caméra et dis-moi ce que tu veux, sans détour.
+r5a Choisis un rendez-vous coquin en vidéo cette semaine : jour, heure et tenue.
+r5a #v#t30 Prends la pose la plus sexy que tu oses pendant 30 secondes.
+r5a #t60 Pendant une minute, guide-moi avec ta voix comme si tu étais là.
+r5a Décris le sous-vêtement que tu porteras à nos retrouvailles. Promesse.
+r5a #v Enlève un vêtement, puis dis-moi ce que tu enlèverais à moi.
+r5a Choisis une musique pour notre prochaine nuit ensemble et dis-moi pourquoi.
+r5a #t60 Dis-moi « viens » de toutes les façons possibles pendant une minute.
+r5a Écris sur ta main un mot coquin pour moi et montre-le à la caméra.
+r5a Raconte-moi, à voix basse, ce que tu ferais dans la première minute de nos retrouvailles.
+g1v Quelle est la dernière chose que tu as cherchée sur internet ?
+g1v Quel talent inutile tu as ?
+g1v Quel est le pire cadeau que tu aies reçu ?
+g1v Tu as déjà pleuré devant un dessin animé ? Lequel ?
+g1v Quelle est ta pire honte au restaurant ?
+g1v Quel est le dernier mensonge que tu as dit ce soir ?
+g1v Quel est le pire job que tu aies fait ?
+g1v Quelle appli tu ouvres en premier le matin ?
+g1a #t30 Parle uniquement en chantant pendant 30 secondes.
+g1a Fais deviner un film à {B} en le mimant.
+g1a Laisse {B} écrire ton prochain statut ou story.
+g1a #t20 Fais le robot pendant 20 secondes.
+g1a Appelle quelqu'un de ton choix et chante-lui joyeux anniversaire.
+g1a Montre ta plus vieille photo de profil au groupe.
+g1a #t30 Imite un animal choisi par {B} pendant 30 secondes.
+g1a Fais un compliment sincère à chaque personne ici.
+g2v Qui ici a les plus beaux yeux ?
+g2v Ton plus gros râteau ? Raconte.
+g2v Tu as déjà espionné le profil d'un ex ? Récemment ?
+g2v Qu'est-ce qui te fait craquer au premier regard ?
+g2v Le message que tu regrettes le plus d'avoir envoyé ?
+g2v Qui ici te ferait le meilleur rencard ?
+g2v Ta pire première fois au restaurant avec quelqu'un ?
+g2v Ton crush de célébrité le plus inavouable ?
+g2a #t30 Fais une déclaration d'amour à {A} comme dans un film.
+g2a Laisse {B} regarder tes trois dernières recherches.
+g2a #c#t30 Tiens la main de {A} pendant 30 secondes en le regardant.
+g2a Écris un poème de quatre vers sur {A} et lis-le.
+g2a #c Fais un câlin de dix secondes à {A}.
+g2a #t30 Fais ta meilleure démarche de mannequin jusqu'à la porte.
+g2a Envoie un message « tu me manques » à la personne choisie par le groupe.
+g2a #t30 Raconte à {A} ton meilleur souvenir de vacances comme si c'était un rencard.
+g3v Qui ici embrasserait le mieux, à ton avis ?
+g3v La chose la plus folle que tu aies faite pour séduire ?
+g3v Le lieu le plus risqué où tu as embrassé quelqu'un ?
+g3v Qu'est-ce qui te rend jaloux ou jalouse ?
+g3v Ton pire souvenir de lendemain de soirée ?
+g3v Tu as déjà flirté avec quelqu'un de pris ?
+g3v Qu'est-ce que tu remarques en premier sur un corps ?
+g3v Tu te ferais qui ici, dans un autre univers ?
+g3a #k Fais un bisou à {A} à l'endroit de ton choix, sauf la bouche.
+g3a #c#t30 Assieds-toi sur les genoux de {A} pendant 30 secondes.
+g3a #c Murmure quelque chose de sexy à l'oreille de {A}.
+g3a #v Échange un vêtement avec {A}.
+g3a #c#t60 Masse les mains de {A} pendant une minute.
+g3a #t30 Fais ton regard le plus séducteur à {A} pendant 30 secondes.
+g3a #c Dessine un cœur du doigt sur le dos de {A}.
+g3a #c#t30 Danse un slow avec {A}.
+g4v Le truc le plus osé que tu aies envoyé par message ?
+g4v Le moment le plus gênant de ta vie intime ?
+g4v Ton endroit préféré pour le faire ?
+g4v Qui ici a le plus de chances de te séduire ce soir ?
+g4v Un fantasme que tu n'as jamais avoué ?
+g4v Plutôt dominant ou dominé ?
+g4v Tu as déjà été surpris en plein moment chaud ?
+g4v Le compliment le plus sexy qu'on t'ait fait ?
+g4a #k Embrasse {A} dans le cou pendant cinq secondes.
+g4a #v Retire deux vêtements de ton choix.
+g4a #c#t60 Masse les épaules de {A} pendant une minute.
+g4a #c#t30 Danse collé-serré avec {A} sur une musique choisie par {B}.
+g4a #k Fais un bisou à {A} sur l'endroit que {B} choisit.
+g4a #c Laisse {A} t'écrire un mot du doigt dans le dos, tu dois deviner.
+g4a #c#t30 Regarde {A} dans les yeux, tout près, sans rire.
+g4a #v Laisse {A} choisir un vêtement que tu enlèves.
+g5v Le fantasme que tu voudrais réaliser ce soir ?
+g5v Avec qui ici tu passerais une nuit, sans réfléchir ?
+g5v Ta plus grosse folie au lit ?
+g5v Le jeu coquin que tu rêves d'essayer ?
+g5v L'endroit le plus fou où tu l'as fait ?
+g5v Ce qui te fait perdre la tête au lit ?
+g5v Tu as déjà fait un plan à trois ? Ou tu aimerais ?
+g5v Ton secret le plus chaud ?
+g5a #k#t30 Embrasse {A} comme dans un film pendant 30 secondes.
+g5a #v Retire un vêtement à chaque tour jusqu'à la fin de la manche.
+g5a #c#t60 Laisse {A} te bander les yeux et deviner qui te touche la main.
+g5a #c#v#t60 Fais une danse sensuelle pour {A}. Tu t'arrêtes où tu veux.
+g5a #k Fais un bisou à {A} sur trois endroits choisis par le groupe.
+g5a #c#t60 Allonge-toi et laisse {A} te faire un massage d'une minute.
+g5a #v Échange ton haut avec celui de {A} jusqu'à la fin de la partie.
+g5a #c#k Embrasse {A} en partant de la main jusqu'à l'épaule.
+c1v Quel est le premier truc que tu as remarqué chez moi ?
+c1v Quelle est ma manie qui te fait le plus rire ?
+c1v Tu as déjà fouillé mon téléphone ? Sois honnête.
+c1v Quel est ton plat préféré que je cuisine ?
+c1v Quel est notre meilleur souvenir de vacances ?
+c1v Quel est le pire cadeau que je t'aie fait ?
+c1a #t30 Imite-moi quand je me réveille, pendant 30 secondes.
+c1a Fais-moi la bise comme un Italien très enthousiaste.
+c1a Raconte notre premier rendez-vous comme un conte de fées.
+c1a #t20 Fais-moi ta meilleure tête de chien battu pendant 20 secondes.
+c1a Montre-moi la photo de nous que tu préfères et explique.
+c1a Choisis notre prochaine sortie et vends-la-moi.
+c2v Quand est-ce que tu as su que tu m'aimais ?
+c2v Qu'est-ce que je fais qui te rend fou ou folle, en bien ?
+c2v Ton moment préféré de nos journées ensemble ?
+c2v Le dernier moment où tu m'as trouvé irrésistible ?
+c2v Quel est le plus beau compliment que je t'aie fait ?
+c2v Quelle petite attention de moi te touche le plus ?
+c2a #k Fais-moi un bisou esquimau, puis un bisou papillon.
+c2a #c#t60 Masse-moi les pieds pendant une minute.
+c2a #t30 Danse avec moi sur notre chanson.
+c2a #c Dessine un mot dans mon dos, je dois deviner.
+c2a #k Embrasse-moi le front, le nez, puis les lèvres.
+c2a #c#t30 Fais-moi un câlin de 30 secondes sans rien dire.
+c3v Qu'est-ce qui t'excite le plus chez moi ?
+c3v Le moment où tu as eu le plus envie de moi cette semaine ?
+c3v Quelle tenue de moi te fait craquer ?
+c3v Tu préfères le matin ou le soir avec moi ?
+c3v L'endroit le plus risqué où tu aimerais qu'on s'embrasse ?
+c3v Qu'est-ce que tu aimerais que je te murmure ?
+c3a #k Embrasse-moi le cou lentement.
+c3a #c#t60 Caresse-moi les cheveux pendant une minute.
+c3a #v Enlève-moi un vêtement de ton choix.
+c3a #c Assieds-toi sur mes genoux et dis-moi un secret.
+c3a #k#t30 Embrasse-moi sans utiliser tes mains pendant 30 secondes.
+c3a #c Masse-moi la nuque avec de l'huile ou de la crème.
+c4v Qu'est-ce que tu veux que je te fasse tout à l'heure ?
+c4v Le moment de nos nuits que tu préfères ?
+c4v Une envie que tu n'as jamais osé me dire ?
+c4v Ce qui te fait le plus d'effet quand je te touche ?
+c4v Tu aimerais qu'on essaie un nouvel endroit dans la maison ? Lequel ?
+c4v Tu préfères que je prenne les commandes ou que je me laisse faire ?
+c4a #v Enlève deux vêtements, lentement.
+c4a #c#t60 Masse-moi le dos avec de l'huile pendant une minute.
+c4a #k Embrasse-moi là où je te le demande.
+c4a #c#t30 Bande-moi les yeux et fais-moi deviner ce que tu fais.
+c4a #v Déshabille-moi d'un vêtement avec les dents.
+c4a #c Choisis un endroit de mon corps et couvre-le de bisous.
+c5v Raconte ce que tu veux qu'on fasse ce soir, sans rien oublier.
+c5v Ton fantasme avec moi que tu veux réaliser cette année ?
+c5v La chose qui te rend fou ou folle au lit avec moi ?
+c5v La surprise coquine que tu aimerais que je te fasse ?
+c5v Qu'est-ce que tu me demanderais si je disais oui à tout ce soir ?
+c5v Le jeu de rôle qui te tenterait avec moi ?
+c5a #v Déshabille-moi entièrement, lentement. Je peux t'arrêter quand je veux.
+c5a #c#t60 Laisse-moi te bander les yeux et te faire découvrir des sensations.
+c5a #k#t60 Embrasse-moi de la tête aux pieds pendant une minute.
+c5a #v Joue le reste de la partie sans rien en dessous.
+c5a #c#t60 Fais-moi un massage du corps entier pendant une minute.
+c5a #c Choisis ce qu'on fait ensuite, je dis oui ou je propose autre chose.
 `;
 /* Cartes de groupe : v = vote « Qui est le plus susceptible… », n = « Je n'ai jamais… » */
 const RAW2 = `
@@ -2019,13 +2361,169 @@ e2 parrot Le perroquet | Pendant 2 tours, avant de parler, on répète la derni�
 e0 hug Câlin collectif | Un grand câlin de groupe, pour ceux qui en ont envie.
 e3 third À la troisième personne | Pendant 3 tours, chacun parle de soi à la troisième personne.
 e1 pass Coup de pouce | Au prochain tour, le joueur peut passer sa carte sans pénalité.
+x1 Un appel vidéo d'une heure par semaine | Un vocal tous les jours
+x1 Des messages toute la journée | Un long appel le soir
+x1 Se voir un week-end par mois | Se voir une semaine tous les trois mois
+x1 Toujours avoir du réseau | Toujours avoir de la batterie
+x1 Recevoir une lettre manuscrite | Recevoir un colis surprise
+x1 Regarder un film en même temps à distance | Jouer en ligne ensemble
+x1 Que ce soit toujours moi qui appelle | Que ce soit toujours toi
+x1 Un fond d'écran avec moi | Une sonnerie avec ma voix
+x1 Le même fuseau horaire | Le même temps qu'il fait
+x1 Dormir avec l'appel allumé | Se dire bonne nuit et raccrocher
+x1 Des retrouvailles à la gare | Des retrouvailles à l'aéroport
+x1 Cuisiner la même recette chacun chez soi | Commander le même plat
+x2 Recevoir un vocal câlin au réveil | Recevoir un message tendre avant de dormir
+x2 Un pull qui garde mon odeur | Un oreiller avec ma photo
+x2 Que je débarque par surprise | Compter les jours avant de me voir
+x2 Un appel où on ne parle pas, juste se regarder | Un appel où on parle sans arrêt
+x2 Relire nos premiers messages | Regarder nos premières photos
+x2 Des retrouvailles très câlines | Des retrouvailles très bavardes
+x2 Un rendez-vous en vidéo tout habillés pour l'occasion | Un rendez-vous en pyjama
+x2 Une playlist faite pour toi | Une lettre de dix pages
+x2 S'endormir en même temps | Se réveiller en même temps
+x2 Savoir exactement quand on se revoit | Être surpris à chaque fois
+x2 Un bisou à l'écran | Un vocal qui dit je t'aime
+x2 Partager toutes ses photos de la journée | Tout raconter le soir en appel
+x3 Un appel vidéo depuis le lit | Un appel vidéo depuis la baignoire
+x3 Des messages coquins au travail | Des messages coquins juste avant de dormir
+x3 Me voir dans ta tenue préférée en vidéo | M'entendre te dire ce que je porte
+x3 Un vocal chuchoté | Une photo suggestive
+x3 Des retrouvailles qui commencent sur la porte | Des retrouvailles qui commencent par un dîner
+x3 Que je te décrive ce que je te ferais | Que je te le montre à nos retrouvailles
+x3 Rêver de moi toutes les nuits | Ne jamais rêver de moi mais m'avoir plus souvent
+x3 Un rendez-vous coquin en vidéo par semaine | Un week-end entier ensemble par mois
+x3 Que je porte ton t-shirt en appel | Que je porte ma plus belle tenue
+x3 Un message coquin inattendu | Un appel coquin programmé
+x3 M'embrasser le cou en premier | M'embrasser les lèvres en premier
+x3 Une nuit à l'hôtel pour les retrouvailles | Une nuit chez toi, au calme
+x4 Un appel coquin d'une heure | Une nuit ensemble dans un mois
+x4 Que je te guide avec ma voix | Que je te regarde sans rien dire
+x4 Une surprise sexy par la poste | Une tenue sexy à nos retrouvailles
+x4 Être en sous-vêtements pendant tout l'appel | Être habillé mais dire tout ce que tu penses
+x4 Un week-end au lit sans sortir | Un week-end à sortir partout
+x4 Des retrouvailles pressées | Des retrouvailles qui prennent tout leur temps
+x4 Que je te dise mes fantasmes par message | Que je te les raconte en vidéo
+x4 Un strip-tease en vidéo | Une danse lente à nos retrouvailles
+x4 Ne plus se toucher pendant un mois puis une nuit entière | Se voir un peu chaque semaine
+x4 Me rejoindre en pleine nuit | Me réveiller le matin
+x4 Un jeu coquin à distance | Un massage à nos retrouvailles
+x4 Que je mène la danse | Mener la danse
+x5 Une nuit entière à se retrouver | Une journée entière au lit
+x5 Un appel coquin sans caméra | Un appel coquin sans le son
+x5 Réaliser ton fantasme à nos retrouvailles | Réaliser le mien
+x5 Que je te dise tout ce que je veux | Que je te laisse tout imaginer
+x5 Un rendez-vous coquin en vidéo ce soir | Attendre et tout garder pour nos retrouvailles
+x5 Des retrouvailles dans une chambre d'hôtel | Des retrouvailles dans un endroit plus risqué
+x5 Que je te fasse languir toute la soirée | Que je te saute dessus dès que j'arrive
+x5 Une nuit sans dormir | Une nuit douce et un réveil très chaud
+x5 Un jouet à distance | Un jeu de rôle en vidéo
+x5 Que je porte rien sous mon manteau à nos retrouvailles | Que tu me déshabilles lentement
+x5 Que je te dise ce que je veux par écrit | Que je te le murmure en vrai
+x5 Garder une limite secrète | La franchir avec moi
+y1 Des raisons de m'appeler à 3 h du matin
+y1 Des applis pour rester en contact
+y1 Des choses à faire ensemble à distance
+y1 Des moyens de transport pour se rejoindre
+y1 Des cadeaux qu'on peut envoyer par la poste
+y1 Des films à regarder en même temps en appel
+y1 Des excuses pour raccrocher
+y1 Des villes où on pourrait se retrouver
+y2 Des surnoms tendres
+y2 Des choses que tu aimes chez moi
+y2 Des souvenirs de nos retrouvailles
+y2 Des choses qui te font penser à moi dans la journée
+y2 Des endroits où on s'est embrassés
+y2 Des façons de dire je t'aime sans le dire
+y2 Des choses qu'on fera à nos retrouvailles
+y2 Des chansons qui parlent de nous
+y3 Des parties de mon corps que tu préfères
+y3 Des endroits où tu aimerais m'embrasser
+y3 Des tenues que tu aimerais me voir porter
+y3 Des mots qui te donnent des frissons
+y3 Des choses que tu ferais si j'étais dans ton lit
+y3 Des messages coquins qu'on pourrait s'envoyer
+y3 Des endroits où on pourrait se retrouver en cachette
+y3 Des choses sexy qu'on peut faire en appel vidéo
+y4 Des endroits insolites où le faire à nos retrouvailles
+y4 Des choses que tu veux que je te fasse
+y4 Des sous-vêtements qui te font craquer
+y4 Des choses que tu ferais dans la première heure de nos retrouvailles
+y4 Des jeux coquins à distance
+y4 Des fantasmes à réaliser ensemble
+y4 Des choses qui t'excitent chez moi en vidéo
+y4 Des mots doux à murmurer au lit
+y5 Des positions que tu veux refaire avec moi
+y5 Des fantasmes que tu n'as jamais avoués
+y5 Des choses que tu veux qu'on essaie à nos retrouvailles
+y5 Des endroits de ton corps où tu veux mes lèvres
+y5 Des tenues pour une nuit très chaude
+y5 Des choses que tu me dirais au téléphone, seul au lit
+y5 Des scénarios coquins pour nos retrouvailles
+y5 Des choses qui te rendent fou ou folle chez moi
+z1 envoie le plus de messages dans la journée ?
+z1 raccroche toujours en dernier ?
+z1 s'endort le premier pendant l'appel ?
+z1 a le pire réseau ?
+z1 oublie de répondre aux messages ?
+z1 envoie le plus de vocaux ?
+z1 compte le plus les jours avant de se revoir ?
+z1 a le plus de photos de l'autre dans sa galerie ?
+z1 est le plus en retard aux rendez-vous en vidéo ?
+z1 parle le plus de l'autre à ses amis ?
+z1 fait les plus longs vocaux ?
+z1 a le plus de mal à dire au revoir sur le quai ?
+z2 a été le plus triste au dernier départ ?
+z2 relit le plus nos anciens messages ?
+z2 dit je t'aime le plus souvent par message ?
+z2 envoie les messages les plus mignons ?
+z2 dort avec un vêtement de l'autre ?
+z2 organise le mieux nos retrouvailles ?
+z2 pleure le plus devant un film en appel ?
+z2 est le plus jaloux à distance ?
+z2 pense le plus à l'autre avant de dormir ?
+z2 a dit je t'aime en premier ?
+z2 se fait le plus beau pour un appel vidéo ?
+z2 serait prêt à déménager en premier ?
+z3 envoie les messages les plus coquins ?
+z3 a le plus envie de l'autre, là, maintenant ?
+z3 craque le plus vite en appel vidéo le soir ?
+z3 a le plus de souvenirs chauds en tête ?
+z3 pense à l'autre au mauvais moment, au travail ?
+z3 a la voix la plus sexy au téléphone ?
+z3 lance le plus souvent les conversations coquines ?
+z3 se met le plus en pyjama sexy pour un appel ?
+z3 relit les messages coquins en cachette ?
+z3 sautera sur l'autre en premier aux retrouvailles ?
+z3 a déjà envoyé un message coquin par erreur à quelqu'un d'autre ?
+z3 tient le moins longtemps sans appeler ?
+z4 a le plus d'imagination pour les appels coquins ?
+z4 propose le plus de rendez-vous coquins en vidéo ?
+z4 est le plus frustré par la distance ?
+z4 a les fantasmes les plus osés pour nos retrouvailles ?
+z4 décrit le mieux ce qu'il ou elle ferait ?
+z4 se déshabille le plus vite à nos retrouvailles ?
+z4 a déjà eu chaud en relisant un message de l'autre en public ?
+z4 garde les meilleures surprises pour les retrouvailles ?
+z4 mène la danse au lit ?
+z4 serait prêt à faire le plus de route pour une seule nuit ?
+z5 a les envies les plus fortes après une longue séparation ?
+z5 oserait le plus en appel vidéo ?
+z5 a le fantasme le plus fou à réaliser ensemble ?
+z5 laisse l'autre le moins dormir aux retrouvailles ?
+z5 craque le premier quand l'autre fait languir ?
+z5 dit les choses les plus chaudes au téléphone ?
+z5 a déjà pensé à l'autre dans la situation la plus gênante ?
+z5 a le plus de mal à attendre les retrouvailles ?
+z5 ose le plus dire ce qu'il ou elle veut ?
+z5 aurait l'idée la plus folle pour se retrouver ce soir ?
 `;
 const WYR=[],BOMB=[],MISS=[];
-RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([wbm])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2];if(m[1]==='w'){const[a,b]=m[3].split('|').map(s=>s.trim());WYR.push({lv,a,b})}else if(m[1]==='b')BOMB.push({lv,tx:m[3]});else MISS.push({lv,tx:m[3]})});
+RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([wbmxy])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2],r=m[1]==='x'||m[1]==='y';if(m[1]==='w'||m[1]==='x'){const[a,b]=m[3].split('|').map(s=>s.trim());WYR.push({lv,a,b,r})}else if(m[1]==='b'||m[1]==='y')BOMB.push({lv,tx:m[3],r});else MISS.push({lv,tx:m[3]})});
 const DUEL=[],QUI=[],JUGE=[],EVENTS=[];
-RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([dqpje])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2],k=m[1];
+RAW3.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([dqpjez])(\d)\s+(.+)$/);if(!m)return;const lv=+m[2],k=m[1];
   if(k==='d'){const t=m[3].match(/^((?:#\w+\s*)*)(.+)$/),c={lv,tx:t[2].trim()};(t[1].match(/#\w+/g)||[]).forEach(x=>{x=x.slice(1);if(x[0]==='t')c.t=+x.slice(1);else c[x]=1});DUEL.push(c)}
-  else if(k==='q'||k==='p')QUI.push({lv,tx:m[3],cp:k==='p'});
+  else if(k==='q'||k==='p'||k==='z')QUI.push({lv,tx:m[3],cp:k!=='q',r:k==='z'});
   else if(k==='j')JUGE.push({lv,tx:m[3]});
   else{const e=m[3].match(/^(\w+)\s+(.+?)\s*\|\s*(.+)$/);if(e)EVENTS.push({n:lv,k:e[1],name:e[2],tx:e[3]})}});
 const LV=[null,
@@ -2035,7 +2533,7 @@ const LV=[null,
  {n:'Hard',c:'#e8194b',d:'#8f0a2e',i:'#fff5ec'},
  {n:'Extrême',c:'#a80f3a',d:'#3d0414',i:'#fff5ec'}];
 const CARDS=[],GROUPS=[];
-RAW.trim().split('\n').forEach((l,i)=>{const m=l.trim().match(/^([gc])(\d)([va])\s+((?:#\w+)*)\s*(.+)$/);if(!m)return;const c={id:'b'+i,set:m[1],lv:+m[2],ty:m[3],tx:m[5]};(m[4].match(/#\w+/g)||[]).forEach(t=>{t=t.slice(1);if(t[0]==='t')c.t=+t.slice(1);else c[t]=1});CARDS.push(c)});
+RAW.trim().split('\n').forEach((l,i)=>{const m=l.trim().match(/^([gcr])(\d)([va])\s+((?:#\w+)*)\s*(.+)$/);if(!m)return;const c={id:'b'+i,set:m[1],lv:+m[2],ty:m[3],tx:m[5]};(m[4].match(/#\w+/g)||[]).forEach(t=>{t=t.slice(1);if(t[0]==='t')c.t=+t.slice(1);else c[t]=1});CARDS.push(c)});
 RAW2.trim().split('\n').forEach(l=>{const m=l.trim().match(/^([vn])(\d)\s+(.+)$/);if(m)GROUPS.push({k:m[1],lv:+m[2],tx:m[3]})});
 
 const $=s=>document.querySelector(s);
@@ -2053,7 +2551,9 @@ const NET={on:false,host:false,guest:false,me:null,code:null,pub:false,players:[
   fx(e){if(this.on&&this.host&&view==='game'){this.fxq.push(e);sched()}}};
 const who=()=>NET.actor||NET.me;
 const save=()=>store.set('fievre.setup.v1',S);
-const plist=()=>NET.on?(NET.roster||NET.players):S.mode==='couple'?S.couple:S.players;
+const plist=()=>NET.on?(NET.roster||NET.players):S.mode==='amis'?S.players:S.couple;
+const duo=()=>S.mode!=='amis',far=()=>S.mode==='distance';
+const MODEN={amis:'entre amis',couple:'en couple',distance:'à distance'};
 const cur=()=>plist()[G.idx];
 const byId=id=>plist().find(p=>p.id===id);
 const LIMS=[['k','Pas de bisous'],['v','Garde ses vêtements'],['c','Pas de contact']];
@@ -2071,8 +2571,10 @@ function show(v){view=v;document.querySelectorAll('[data-view]').forEach(e=>e.hi
 
 /* ---------- Réglages ---------- */
 function renderSetup(){
-  if(NET.host&&S.mode==='couple'&&plist().length!==2){S.mode='amis';save()}
+  if(NET.host&&duo()&&plist().length!==2){S.mode='amis';save()}
+  if(!MODEN[S.mode]){S.mode='amis';save()}
   const P=plist(),amis=S.mode==='amis';
+  $('#farTip').hidden=!far();
   document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   $('#players').innerHTML=P.map((p,i)=>`<div class="pl" data-i="${i}">
     <div class="pl-top"><input id="pn-${p.id}" class="pn" value="${esc(p.name)}" maxlength="16" autocomplete="off" aria-label="Prénom du joueur ${i+1}" data-f="name">
@@ -2099,18 +2601,18 @@ function renderSetup(){
   document.querySelectorAll('#netSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==='solo'));
   if(room){
     $('#resumeBtn').hidden=true;
-    $('#modeSeg [data-m="couple"]').disabled=P.length!==2;
+    ['couple','distance'].forEach(m=>$(`#modeSeg [data-m="${m}"]`).disabled=P.length!==2);
     $('#rpCode').textContent=NET.code;$('#rpPub').textContent=NET.pub?'Salle publique':'Salle privée';
     $('#rpList').innerHTML=rosterHTML(true);
     $('#rpTip').textContent=P.length<2?'Envoie le code à tes amis : ils ouvrent Fièvre, touchent « Rejoindre » et tapent le code.':`${plural(P.length,'joueur')} dans la salle. Chacun a rempli son profil sur son téléphone.`;
     lobbyCast();
-  }else $('#modeSeg [data-m="couple"]').disabled=false;
+  }else document.querySelectorAll('#modeSeg button').forEach(b=>b.disabled=false);
 }
 $('#setup').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const pl=b.closest('.pl'),P=plist(),p=pl?P[+pl.dataset.i]:null;
   switch(b.dataset.act){
-    case 'mode':if(NET.host&&b.dataset.m==='couple'&&P.length!==2){toast('En couple : il faut exactement deux joueurs dans la salle');return}S.mode=b.dataset.m;break;
+    case 'mode':if(NET.host&&b.dataset.m!=='amis'&&P.length!==2){toast(`${b.dataset.m==='couple'?'En couple':'À distance'} : il faut exactement deux joueurs dans la salle`);return}S.mode=b.dataset.m;break;
     case 'net':if(b.dataset.n!=='solo'){showRoom(b.dataset.n,true)}return;
     case 'share':share();return;
     case 'me':showRoom('me',true);return;
@@ -2214,14 +2716,14 @@ const okFor=(p,c)=>!(c.k&&p.lim.k)&&!(c.v&&p.lim.v)&&!(c.c&&p.lim.c);
 const likes=(a,b)=>a.likes==='T'||(b.g!=='X'&&a.likes===b.g);
 const intimate=c=>c.lv>=3&&(c.k||c.c);
 function pick(ty){
-  const J=cur(),P=plist(),others=P.filter(p=>p!==J),set=S.mode==='couple'?'c':'g';
+  const J=cur(),P=plist(),others=P.filter(p=>p!==J),set={amis:'g',couple:'c',distance:'r'}[S.mode]||'g';
   const pool=CARDS.filter(c=>c.set===set&&c.lv===G.lv&&c.ty===ty).concat(CUSTOM.filter(c=>c.lv===G.lv&&c.ty===ty&&(c.mode==='all'||c.mode===S.mode)));
   let list=pool.filter(c=>!G.used.includes(c.id));
   if(!list.length){G.used=G.used.filter(id=>!pool.some(c=>c.id===id));list=pool.slice()}
   for(const c of shuffle(list)){
     if(!okFor(J,c))continue;
     let A=null,B=null;
-    if(S.mode==='couple'){A=others[0];if(!okFor(A,c))continue}
+    if(duo()){A=others[0];if(!okFor(A,c))continue}
     else if(c.tx.includes('{A}')){const cand=others.filter(p=>okFor(p,c)&&(!intimate(c)||(likes(J,p)&&likes(p,J))));if(!cand.length)continue;A=rnd(cand)}
     if(c.tx.includes('{B}')){const cand=others.filter(p=>p!==A);if(!cand.length)continue;B=rnd(cand)}
     G.used.push(c.id);return{c,A,B};
@@ -2245,7 +2747,7 @@ function renderBack({c,A,B},ty){
   const L=LV[c.lv],J=cur(),b=$('#back'),nm=p=>`<b>${esc(p.name)}</b>`;
   b.style.setProperty('--lc',L.c);b.style.setProperty('--ld',L.d);b.style.setProperty('--li',L.i);
   const h=esc(c.tx).replace(/\{J\}/g,nm(J)).replace(/\{A\}/g,A?nm(A):'').replace(/\{B\}/g,B?nm(B):'').replace(/(^|\s)([dD])e <b>(?=[AEIOUYÉÈÊÂÎaeiouyéèh])/g,'$1$2’<b>').replace(/(^|\s)([lL])e <b>(?=[AEIOUYÉÈaeiouyéè])/g,'$1$2’<b>');
-  const sub=S.mode==='couple'?`<p class="sub">${esc(A.name)} lit la carte à ${esc(J.name)}</p>`:'';
+  const sub=duo()?`<p class="sub">${esc(A.name)} lit la carte à ${esc(J.name)}</p>`:'';
   b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>${ty==='a'?'Action':'Vérité'}${c.s?' secrète':''}</span></div>
    <div class="bk-mid">${c.s?`<div class="secret" id="secret" tabindex="0"><p class="txt">${h}</p><div class="veil"><b>Carte secrète</b><span>Seul ${esc(J.name)} regarde : maintiens le doigt pour lire. Les autres devineront.</span></div></div>`:`<p class="txt">${h}</p>`}</div>
    ${sub}${c.t?`<button class="timer" id="timer" data-t="${c.t}">Lancer le chrono · ${fmt(c.t)}</button>`:''}`;
@@ -2338,8 +2840,9 @@ function neverResult(){
 function setLevelColors(b,L){b.style.setProperty('--lc',L.c);b.style.setProperty('--ld',L.d);b.style.setProperty('--li',L.i)}
 function showWyr(){
   G.wused=G.wused||[];
-  let pool=WYR.filter(w=>w.lv===G.lv&&!G.wused.includes(w.a));
-  if(!pool.length){G.wused=G.wused.filter(a=>!WYR.some(w=>w.lv===G.lv&&w.a===a));pool=WYR.filter(w=>w.lv===G.lv)}
+  const wok=w=>w.lv===G.lv&&(!w.r||far());
+  let pool=WYR.filter(w=>wok(w)&&!G.wused.includes(w.a));
+  if(!pool.length){G.wused=G.wused.filter(a=>!WYR.some(w=>wok(w)&&w.a===a));pool=WYR.filter(wok)}
   const w=rnd(pool),P=plist(),L=LV[G.lv],b=$('#back');G.wused.push(w.a);
   G.wyr={lv:G.lv,ch:{}};G.idx=-1;
   setLevelColors(b,L);b.classList.remove('boom','lit');
@@ -2355,8 +2858,8 @@ function wyrResult(){
   if(P.some(p=>!ch[p.id])){toast('Tout le monde doit choisir A ou B');return}
   const A=P.filter(p=>ch[p.id]==='a'),B=P.filter(p=>ch[p.id]==='b'),lv=G.wyr.lv;
   const names=a=>a.map(p=>esc(p.name)).join(', ');
-  if(S.mode==='couple'){
-    if(A.length&&B.length){toast('Pas d’accord ! Chacun défend son choix, puis bisou de réconciliation');buzz(60)}
+  if(duo()){
+    if(A.length&&B.length){toast(far()?'Pas d’accord ! Chacun défend son choix, puis bisou virtuel de réconciliation':'Pas d’accord ! Chacun défend son choix, puis bisou de réconciliation');buzz(60)}
     else{const g=gain(lv);P.forEach(p=>G.score[p.id]+=g);toast(`Même choix : +${g} chacun`)}
     return nextTurn();
   }
@@ -2374,14 +2877,15 @@ let bt=null;
 function clearBomb(){if(bt){clearTimeout(bt);bt=null}}
 function showBomb(){
   G.bused=G.bused||[];
-  let pool=BOMB.filter(x=>x.lv===G.lv&&!G.bused.includes(x.tx));
-  if(!pool.length){G.bused=G.bused.filter(t=>!BOMB.some(x=>x.lv===G.lv&&x.tx===t));pool=BOMB.filter(x=>x.lv===G.lv)}
+  const bok=x=>x.lv===G.lv&&(!x.r||far());
+  let pool=BOMB.filter(x=>bok(x)&&!G.bused.includes(x.tx));
+  if(!pool.length){G.bused=G.bused.filter(t=>!BOMB.some(x=>bok(x)&&x.tx===t));pool=BOMB.filter(bok)}
   const t=rnd(pool),L=LV[G.lv],b=$('#back');G.bused.push(t.tx);
   G.bomb={lv:G.lv};G.idx=-1;
   setLevelColors(b,L);b.classList.remove('boom','lit');
   b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>La bombe</span></div>
    <div class="bk-mid"><p class="sub">Cite…</p><p class="txt">${esc(t.tx)}</p>
-   <p class="sub" style="margin-top:14px">${NET.on?'Celui qui tient la bombe donne une réponse, puis la passe. Pas d’hésitation, pas de répétition.':'Chacun son tour : une réponse, puis passe le téléphone à ta gauche. Pas d’hésitation, pas de répétition.'}</p>
+   <p class="sub" style="margin-top:14px">${NET.on?'Celui qui tient la bombe donne une réponse, puis la passe. Pas d’hésitation, pas de répétition.':(far()?'Chacun son tour : une réponse, puis c’est à l’autre. Pas d’hésitation, pas de répétition.':'Chacun son tour : une réponse, puis passe le téléphone à ta gauche. Pas d’hésitation, pas de répétition.')}</p>
    <div class="fuse"><i></i></div></div>`;
   $('#front').innerHTML=`<div class="fr-in"><p class="lbl">Attention</p><h2 class="who">La bombe</h2><p class="meta">Elle explose entre 15 et 45 secondes.</p></div>`;
   $('#card').classList.add('flip');beep(400,.2);
@@ -2390,7 +2894,7 @@ function showBomb(){
 function lightBomb(){
   const b=$('#back'),dur=15000+Math.random()*30000,t0=Date.now();
   b.classList.add('lit');
-  if(NET.on){G.bomb.h=rnd(plist()).id;bombBar()}else $('#bar').innerHTML=`<p class="note wide" style="font-size:16px;font-weight:800;color:var(--ink)">Ça peut exploser à tout moment… passe le téléphone !</p>`;
+  if(NET.on){G.bomb.h=rnd(plist()).id;bombBar()}else $('#bar').innerHTML=`<p class="note wide" style="font-size:16px;font-weight:800;color:var(--ink)">Ça peut exploser à tout moment… ${far()?'répondez vite !':'passe le téléphone !'}</p>`;
   const tick=()=>{const left=dur-(Date.now()-t0);if(left<=0)return boom();beep(left<4000?900:700,.04);bt=setTimeout(tick,Math.max(140,900*left/dur))};
   tick();
 }
@@ -2400,7 +2904,7 @@ function boom(){
   b.classList.remove('lit');b.classList.add('boom');
   if(NET.on&&G.bomb&&G.bomb.h){const h=byId(G.bomb.h);b.querySelector('.bk-mid').innerHTML=`<p class="txt">BOUM !</p><p class="sub" style="margin-top:12px">${esc(h.name)} tenait la bombe : action obligatoire.</p>`;
     beep(110,.8);beep(70,.9);buzz([300,100,300]);fxs('boom');bar(`<button class="btn act wide" data-bl="${h.id}">Continuer</button>`);return}
-  b.querySelector('.bk-mid').innerHTML=`<p class="txt">BOUM !</p><p class="sub" style="margin-top:12px">Qui tenait le téléphone ?</p>`;
+  b.querySelector('.bk-mid').innerHTML=`<p class="txt">BOUM !</p><p class="sub" style="margin-top:12px">${far()?'Qui devait répondre ?':'Qui tenait le téléphone ?'}</p>`;
   beep(110,.8);beep(70,.9);buzz([300,100,300]);fxs('boom');
   $('#bar').innerHTML=P.map(p=>`<button class="btn ver" data-bl="${p.id}">${esc(p.name)}</button>`).join('');
 }
@@ -2516,8 +3020,8 @@ function duelResult(){
 
 /* ---------- Qui de nous deux ? ---------- */
 function showQui(){
-  const P=plist(),[X,Y]=S.mode==='couple'?P:pairs()[0],couple=S.mode==='couple';
-  const q=fresh('q',QUI.filter(x=>x.lv===G.lv&&(couple||!x.cp)))[0];mark('q',q);
+  const P=plist(),[X,Y]=duo()?P:pairs()[0],couple=duo();
+  const q=fresh('q',QUI.filter(x=>x.lv===G.lv&&(couple||!x.cp)&&(!x.r||far())))[0];mark('q',q);
   G.lastPair=pairKey(X,Y);G.idx=-1;G.qui={lv:G.lv,X:X.id,Y:Y.id,ch:{},step:0};
   const L=LV[G.lv],b=$('#back');setLevelColors(b,L);
   b.innerHTML=`<div class="bk-top"><span class="badge">${L.n}</span><span>Qui de nous deux ?</span></div>
@@ -2530,6 +3034,8 @@ function showQui(){
 }
 function quiStep(){
   const Q=G.qui,w=byId(Q.step?Q.Y:Q.X),o=byId(Q.step?Q.X:Q.Y);
+  if(far()){$('#quiS').innerHTML=(Q.step?'':'À trois, dites chacun un prénom à voix haute, en même temps. ')+`Ce qu’a dit <b>${esc(w.name)}</b> :`;
+    return bar(`<p class="ask">${esc(w.name)} a dit…</p>${[Q.X,Q.Y].map(i=>`<button class="btn ver" data-qc="${i}">${esc(byId(i).name)}</button>`).join('')}`,true)}
   $('#quiS').innerHTML=`Passe le téléphone à <b>${esc(w.name)}</b>. ${esc(o.name)} ne regarde pas l’écran.`;
   bar(`<button class="btn act wide" data-x="qgo">Je suis ${esc(w.name)}, je choisis</button>`);
 }
@@ -2551,7 +3057,7 @@ function quiChoose(id){
   if(a===c){const g=gain(Q.lv);G.score[X.id]+=g;G.score[Y.id]+=g;t='D’accord !';l=`C’est ${esc(a.name)}, sans discussion : +${g} chacun.`;beep(880,.25);fxs('score',g)}
   else{const k=pen(Q.lv);t='Pas d’accord !';
     if(S.drink)l=`Chacun défend sa version, puis vous buvez ${plural(k,'gorgée')} chacun.`;
-    else{G.score[X.id]-=k;G.score[Y.id]-=k;fxs('minus',k);l=`Chacun défend sa version : −${k} chacun, et ${S.mode==='couple'?'chacun choisit un petit gage pour l’autre':'le groupe vous choisit un petit gage'}.`}
+    else{G.score[X.id]-=k;G.score[Y.id]-=k;fxs('minus',k);l=`Chacun défend sa version : −${k} chacun, et ${duo()?'chacun choisit un petit gage pour l’autre':'le groupe vous choisit un petit gage'}.`}
     buzz(80)}
   const m=$('#back .bk-mid');m.querySelector('#quiS').remove();m.insertAdjacentHTML('beforeend',list+`<p class="txt" style="margin-top:14px">${t}</p><p class="sub" style="margin-top:6px">${l}</p>`);
   bar(`<button class="btn act wide" data-x="next">Tour suivant</button>`);
@@ -2589,14 +3095,14 @@ function liarRead(){
   b.querySelector('.bk-mid').insertAdjacentHTML('beforeend',`<p class="sub" style="margin-top:14px">Réponds à voix haute. Tu peux dire la vérité… ou mentir.</p>`);
   $('#card').classList.add('flip');beep(520,.15);buzz(20);
   const o=plist().filter(p=>p!==cur());
-  bar(`<p class="ask">${S.mode==='couple'?esc(o[0].name)+', ton verdict ?':NET.on?'Mettez-vous d’accord, puis l’un de vous répond :':'Le groupe vote :'}</p><button class="btn act" data-lg="lie">Mensonge !</button><button class="btn ver" data-lg="true">C’est vrai</button>`,true);
+  bar(`<p class="ask">${duo()?esc(o[0].name)+', ton verdict ?':NET.on?'Mettez-vous d’accord, puis l’un de vous répond :':'Le groupe vote :'}</p><button class="btn act" data-lg="lie">Mensonge !</button><button class="btn ver" data-lg="true">C’est vrai</button>`,true);
 }
 function liarVote(g){
   G.liar.g=g;beep(560,.06);
   bar(`<p class="ask">${esc(cur().name)}, révèle la vérité :</p><button class="btn act" data-lr="lie">J’ai menti</button><button class="btn ver" data-lr="true">C’était vrai</button>`,true);
 }
 function liarReveal(r){
-  const J=cur(),lv=G.liar.lv,O=plist().filter(p=>p!==J),couple=S.mode==='couple',grp=couple?esc(O[0].name):'Le groupe';
+  const J=cur(),lv=G.liar.lv,O=plist().filter(p=>p!==J),couple=duo(),grp=couple?esc(O[0].name):'Le groupe';
   let t,l;
   if(G.liar.g===r){
     if(r==='lie'){const k=pen(lv);t='Démasqué !';fxs('minus',pen(lv));l=(S.drink?`${esc(J.name)} boit ${plural(k,'gorgée')}`:(G.score[J.id]-=k,`−${k} pour ${esc(J.name)}`))+`, et ${couple?grp+' lui choisit':'le groupe lui choisit'} un gage.`;buzz(80)}
@@ -2629,7 +3135,8 @@ const evOn=k=>!!(G&&G.ev&&G.ev.k===k);
 const gain=n=>evOn('bonus')?n*2:n;
 const pen=n=>evOn('double')?n*2:n;
 function evOk(e){
-  if(S.mode==='couple'&&EV_AMIS.includes(e.k))return false;
+  if(duo()&&EV_AMIS.includes(e.k))return false;
+  if(far()&&['swap','photo','hug','narrator'].includes(e.k))return false;
   if(EV_CARD.includes(e.k)&&!['classic','race','liar'].includes(S.game))return false;
   if(S.game==='liar'&&['actions','truths','mirror'].includes(e.k))return false;
   if((e.k==='heat'||e.k==='cool')&&S.game==='race')return false;
@@ -2694,7 +3201,7 @@ function openScores(){
 
 /* ---------- Cartes perso ---------- */
 function renderCustom(){
-  $('#cu-list').innerHTML=CUSTOM.length?CUSTOM.map((c,i)=>`<li><span>${esc(c.tx)}<em>${c.ty==='a'?'Action':'Vérité'} · ${LV[c.lv].n} · ${c.mode==='all'?'les deux modes':c.mode==='amis'?'entre amis':'en couple'}</em></span><button class="x" data-del="${i}" aria-label="Supprimer la carte">×</button></li>`).join(''):'<li><span>Aucune carte perso pour l’instant.</span></li>';
+  $('#cu-list').innerHTML=CUSTOM.length?CUSTOM.map((c,i)=>`<li><span>${esc(c.tx)}<em>${c.ty==='a'?'Action':'Vérité'} · ${LV[c.lv].n} · ${c.mode==='all'?'tous les modes':MODEN[c.mode]||'entre amis'}</em></span><button class="x" data-del="${i}" aria-label="Supprimer la carte">×</button></li>`).join(''):'<li><span>Aucune carte perso pour l’instant.</span></li>';
 }
 function openCustom(){renderCustom();ov('customOv',true);$('#cu-tx').focus()}
 $('#cu-add').onclick=()=>{
@@ -3180,7 +3687,7 @@ function renderRoom(){
   if(rv==='lobby'){
     const s=NET.set||{},a=lvc(s.lvMin),b=lvc(s.lvMax),h=NET.players.find(p=>p.id===NET.hostId);
     $('#rlCode').textContent=NET.code||'';$('#rlPub').textContent=NET.pub?'Salle publique':'Salle privée';
-    $('#rlSet').innerHTML=`<b>${esc(GN(s.game))}</b> · ${s.mode==='couple'?'en couple':'entre amis'} · ${LV[a].n}${b!==a?' → '+LV[b].n:''}${s.events?' · cartes événement':''}${s.missions?' · missions secrètes':''}${s.drink?' · mode boisson':''}`;
+    $('#rlSet').innerHTML=`<b>${esc(GN(s.game))}</b> · ${MODEN[s.mode]||'entre amis'} · ${LV[a].n}${b!==a?' → '+LV[b].n:''}${s.events?' · cartes événement':''}${s.missions?' · missions secrètes':''}${s.drink?' · mode boisson':''}`;
     $('#rlList').innerHTML=rosterHTML(false);
     $('#rlWait').innerHTML=`${h?esc(h.name):'L’hôte'} choisit le jeu et lance la partie quand tout le monde est là.`+(b>=3&&!ME.adult?`<br><b>Cette salle monte jusqu’à ${LV[b].n}, réservé aux 18 ans et plus.</b> Coche « J’ai 18 ans ou plus » dans ton profil si c’est ton cas.`:'');
   }
